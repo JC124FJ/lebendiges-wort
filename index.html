@@ -1369,6 +1369,7 @@ function render() {
   if (S.view === "weg") main.innerHTML = S.done ? renderDone(S.done) : (S.flow && S.flowOpen ? renderFlow() : renderWegStart());
   else if (S.view === "bibel") main.innerHTML = renderBibel();
   else { main.innerHTML = renderSpuren(); if (WEBAPP) refreshDeviceState(); }
+  if (!WEBAPP && (S.view === "spuren" || (S.view === "weg" && !S.done && !(S.flow && S.flowOpen)))) main.insertAdjacentHTML("afterbegin", `<div class="safe" style="margin-bottom:14px"><b>Die App ist umgezogen.</b> Du findest sie jetzt unter <a href="https://jc124fj.github.io/lebendiges-wort/" target="_blank" rel="noopener">jc124fj.github.io/lebendiges-wort</a>. Dort läuft sie auch ohne Internet und lässt sich aufs Tablet installieren.<br><span class="hint">So nimmst du deine Notizen mit: hier unter „Meine Spuren“ → „Als Datei sichern“, dort → „Aus Datei wiederherstellen“.</span></div>`);
   hydrate(main);
   if (S.view === "bibel" && META && S.bible.level === "chapter") fillChapter();
 }
