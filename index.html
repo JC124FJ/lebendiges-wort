@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebendiges Wort</title>
+<meta name="theme-color" content="#1d6b64">
+<meta name="description" content="Bibel lesen, Zusammenhänge entdecken, eigene Notizen und Schlagwörter – vom Alltag zurück auf den Weg zu Gott.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/literata-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/literata-latin-600-normal.woff2") format("woff2"); }
+/* Plan: ein ruhiger Weg nach oben. Tiefes Tinten-Grün als Weg-Farbe, warmes Gold nur für den Schritt „Jesus begegnen“.
+   Layout: eine Spalte (max. 760 px), Navigation unten wie eine App, Bibeltext in Literata, Bedienung in Atkinson Hyperlegible. */
+:root {
+  --bg: #f3f5f3;
+  --surface: #ffffff;
+  --ink: #1b2a2b;
+  --muted: #5a6a6b;
+  --line: #d9e1df;
+  --accent: #1d6b64;
+  --accent-soft: #e2efec;
+  --gold: #a8741a;
+  --gold-soft: #f6ecd8;
+  --warn: #9b3b3b;
+  --warn-soft: #f8e7e5;
+  --g0: #4f74a8; --g1: #5f9384; --g2: #9a8240; --g3: #7f62a3;
+  --g4: #b85b38; --g5: #c88433; --g6: #ad5373; --g7: #3f87a0;
+  --font-ui: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-text: "Literata", Georgia, "Times New Roman", serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121a1a; --surface: #1b2525; --ink: #e6eeec; --muted: #9fb0ae; --line: #2e3b3b;
+    --accent: #5fbcb1; --accent-soft: #1d3533; --gold: #e0b45e; --gold-soft: #3a3020;
+    --warn: #ec9a92; --warn-soft: #3b2222;
+    --g0: #86a7d8; --g1: #8cc4b3; --g2: #d0b874; --g3: #b49ad6; --g4: #e8916f; --g5: #efb468; --g6: #df89a8; --g7: #7fc0d6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121a1a; --surface: #1b2525; --ink: #e6eeec; --muted: #9fb0ae; --line: #2e3b3b;
+  --accent: #5fbcb1; --accent-soft: #1d3533; --gold: #e0b45e; --gold-soft: #3a3020;
+  --warn: #ec9a92; --warn-soft: #3b2222;
+  --g0: #86a7d8; --g1: #8cc4b3; --g2: #d0b874; --g3: #b49ad6; --g4: #e8916f; --g5: #efb468; --g6: #df89a8; --g7: #7fc0d6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-text); font-weight: 600; line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+.app { min-height: 100%; display: flex; flex-direction: column; }
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+.brand { font-family: var(--font-text); font-weight: 600; font-size: 1.05rem; }
+.pill { font-size: .72rem; letter-spacing: .02em; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.spacer { flex: 1; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 12px; cursor: pointer; font-size: .9rem; }
+main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 18px 16px 110px; }
+nav.bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.nav-in { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.nav-in button { border: 0; background: none; padding: 10px 4px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: .82rem; }
+.nav-in button svg { width: 24px; height: 24px; }
+.nav-in button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.lead { color: var(--muted); margin: 6px 0 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--surface); border-radius: 12px; padding: 11px 18px; cursor: pointer; font-weight: 700; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { padding: 7px 12px; font-size: .9rem; border-radius: 10px; }
+.btn.quiet { border-color: var(--line); background: var(--surface); color: var(--ink); font-weight: 400; }
+.btn:disabled { opacity: .45; cursor: default; }
+.field { width: 100%; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; }
+.field:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea.field { min-height: 110px; resize: vertical; line-height: 1.45; }
+.hint { font-size: .85rem; color: var(--muted); }
+.label { font-weight: 700; display: block; margin-bottom: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.chip.gold { background: var(--gold-soft); color: var(--gold); }
+.muted { color: var(--muted); }
+
+/* Weg */
+.ask { display: flex; gap: 8px; margin-top: 16px; }
+.ask .field { flex: 1; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 84px; }
+.tile:hover { border-color: var(--accent); }
+.tile b { font-family: var(--font-text); font-weight: 600; font-size: 1.02rem; }
+.tile span { font-size: .84rem; color: var(--muted); }
+.tile.match { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.crisis { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: var(--radius); padding: 16px; }
+.crisis h2 { color: var(--warn); font-size: 1.1rem; }
+.crisis .nums { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.crisis a { color: inherit; font-weight: 700; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0 6px; }
+.steps button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--muted); }
+.steps i { display: block; height: 6px; border-radius: 99px; background: var(--line); margin-bottom: 6px; }
+.steps button.done i { background: var(--accent); opacity: .5; }
+.steps button.cur i { background: var(--accent); }
+.steps button.cur.jesus i { background: var(--gold); }
+.steps small { font-size: .72rem; display: block; line-height: 1.2; }
+.steps button.cur small { color: var(--ink); font-weight: 700; }
+@media (max-width: 480px) { .steps small { display: none; } .steps button.cur small { display: block; } }
+.flowhead { display: flex; align-items: center; gap: 10px; }
+.flowhead h1 { font-size: 1.35rem; flex: 1; }
+.stepname { font-size: .85rem; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+.passage { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; }
+.passage .ref { font-weight: 700; }
+.ptext { font-family: var(--font-text); font-size: 1.02rem; line-height: 1.6; margin: 6px 0 8px; }
+.ptext sup, .reader sup { font-family: var(--font-ui); font-size: .62em; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.ctx { font-size: .88rem; line-height: 1.45; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.ctx b { color: var(--ink); }
+.jesus-card .ctx { background: var(--surface); }
+.jesus-card { background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--radius); padding: 16px; }
+.jesus-card .ref { color: var(--gold); font-weight: 700; }
+.question { font-family: var(--font-text); font-size: 1.12rem; border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; margin: 4px 0; }
+.flowfoot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 8px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 700; }
+.opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); cursor: pointer; }
+.opt input { margin-top: 5px; accent-color: var(--accent); }
+.opt .ptext { margin: 2px 0 0; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.word { background: var(--accent-soft); border-radius: var(--radius); padding: 18px; }
+.word .ptext { font-size: 1.15rem; }
+
+/* Bibel */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .9rem; margin-bottom: 14px; }
+.crumbs button { border: 0; background: none; padding: 4px 6px; border-radius: 8px; cursor: pointer; color: var(--accent); font-weight: 700; }
+.crumbs span.sep { color: var(--muted); }
+.crumbs .here { padding: 4px 6px; font-weight: 700; }
+.crumbs .out { margin-left: auto; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }
+.epochs { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.epoch { scroll-snap-align: start; flex: 0 0 auto; width: 150px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left; }
+.epoch b { display: block; font-family: var(--font-text); font-weight: 600; font-size: .95rem; line-height: 1.25; }
+.epoch small { color: var(--muted); }
+.epoch i { display: block; width: 26px; height: 4px; border-radius: 99px; margin-bottom: 8px; }
+.netwrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 6px; overflow-x: auto; }
+.netwrap svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.netwrap .bk { cursor: pointer; }
+.netwrap .bk:hover { opacity: .75; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--muted); margin: 6px 4px 2px; }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 620px) { .groups { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.group { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px; cursor: pointer; border-top: 4px solid var(--c); }
+.group b { font-family: var(--font-text); font-weight: 600; display: block; }
+.group small { color: var(--muted); }
+.books { display: flex; flex-direction: column; gap: 8px; }
+.bookrow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.bookrow b { font-family: var(--font-text); font-weight: 600; }
+.bookrow small { color: var(--muted); grid-column: 1 / -1; }
+.bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; align-self: center; width: 90px; }
+.bar i { display: block; height: 100%; background: var(--c, var(--accent)); }
+.chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.ch { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface); background: color-mix(in srgb, var(--accent) calc(var(--h) * 55%), var(--surface)); color: var(--ink); }
+.ch.hl { outline: 2px solid var(--gold); outline-offset: 1px; }
+.ch .dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 99px; background: var(--gold); }
+.strong { display: flex; flex-direction: column; gap: 6px; }
+.strong button { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; align-items: center; border: 0; background: none; padding: 4px 0; cursor: pointer; text-align: left; }
+.strong .bar { width: 100%; }
+.chhead { display: flex; align-items: center; gap: 8px; }
+.chhead h1 { flex: 1; font-size: 1.5rem; }
+.pattern { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin: 12px 0 4px; padding: 0 2px; border-bottom: 1px solid var(--line); }
+.pattern button { flex: 1; min-width: 3px; border: 0; padding: 0; background: var(--accent); opacity: .55; border-radius: 3px 3px 0 0; cursor: pointer; }
+.pattern button:hover, .pattern button.on { opacity: 1; }
+.reader { font-family: var(--font-text); font-size: 1.1rem; line-height: 1.75; margin-top: 14px; }
+.reader .v { cursor: pointer; border-radius: 4px; padding: 1px 0; }
+.reader .v:hover { background: var(--accent-soft); }
+.reader .v.hl { background: var(--gold-soft); }
+.reader .v.note sup::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 2px; border-radius: 99px; background: var(--gold); vertical-align: super; }
+.reader.poetry .v { display: block; padding: 2px 0; }
+.backbar { display: flex; align-items: center; gap: 10px; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+.backbar span { flex: 1; font-size: .9rem; }
+
+/* Vers-Panel */
+.scrim { position: fixed; inset: 0; background: rgba(10, 20, 20, .45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg); width: 100%; max-width: 680px; max-height: 90%; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px 28px; box-shadow: 0 -10px 30px rgba(0,0,0,.18); }
+@media (min-width: 720px) { .scrim { align-items: center; } .sheet { border-radius: 18px; max-height: 86%; } }
+.sheethead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sheethead h2 { flex: 1; }
+.mapwrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; }
+.mapwrap svg { display: block; width: 100%; height: auto; }
+.mapwrap .node { cursor: pointer; }
+.mapwrap text { font-family: var(--font-ui); font-size: 14px; fill: var(--ink); font-weight: 700; }
+.thread { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; }
+.thread button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 3px 10px; cursor: pointer; font-size: .82rem; }
+.thread button.cur { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.xlist { display: flex; flex-direction: column; gap: 8px; }
+.xitem { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; cursor: pointer; border-left: 4px solid var(--c); }
+.xitem.sel { box-shadow: 0 0 0 2px var(--accent); }
+.xitem .ptext { margin: 4px 0 0; font-size: .95rem; }
+.src { font-size: .78rem; color: var(--muted); }
+.backlink { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-weight: 700; font-size: .88rem; border-radius: 99px; padding: 5px 12px 5px 9px; cursor: pointer; margin: 0 0 10px; max-width: 100%; }
+.backlink span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet .backlink { margin: -2px 0 10px; }
+.backlink.float { position: fixed; z-index: 15; left: max(12px, calc(50% - 368px)); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,.16); max-width: calc(100% - 24px); }
+mark { background: color-mix(in srgb, var(--gold) 38%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.why { font-size: .9rem; line-height: 1.45; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.why b { color: var(--ink); }
+.why .tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+.linkbtn { border: 0; background: none; color: var(--accent); font-weight: 700; font-size: .88rem; padding: 6px 2px; cursor: pointer; text-align: left; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.tagchip { display: inline-flex; align-items: center; gap: 0; background: var(--gold-soft); color: var(--ink); border-radius: 99px; padding: 2px 2px 2px 12px; font-weight: 600; font-size: .92rem; }
+.tagchip button { border: 0; background: none; font-size: 1.15rem; line-height: 1; cursor: pointer; color: var(--muted); border-radius: 99px; min-width: 34px; min-height: 34px; }
+.tagf { border: 0; background: var(--gold-soft); color: var(--ink); border-radius: 99px; padding: 5px 12px; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.tagf[aria-pressed="true"] { outline: 2px solid var(--gold); }
+.tagf .n { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.tagpick { border: 1.5px dashed var(--gold); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 6px 12px; font-weight: 600; font-size: .9rem; cursor: pointer; min-height: 36px; }
+.tagadd { display: flex; gap: 8px; align-items: stretch; }
+.tagadd .field { flex: 1; min-width: 0; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+select.field { padding: 10px 12px; color: var(--ink); }
+.hit { display: flex; flex-direction: column; gap: 6px; }
+.hit .ptext { font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hitnote { border-left: 3px solid var(--gold); padding: 2px 0 2px 10px; white-space: pre-wrap; }
+[hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.safe { border: 1.5px solid var(--gold); background: var(--gold-soft); border-radius: var(--radius); padding: 12px 14px; }
+.studycard { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 10px 14px 10px 10px; cursor: pointer; margin: 10px 0 4px; }
+.studycard img { width: 48px; height: 70px; object-fit: cover; object-position: 50% 30%; border-radius: 8px; background: #fff; border: 1px solid var(--line); flex: none; }
+.studycard span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.studycard small { color: var(--muted); }
+.studycard .go { flex: none; font-size: 1.4rem; color: var(--accent); }
+.overlay.study .sheet { max-width: 680px; }
+.hgmap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.hgmap figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.hgmap img { display: block; width: 100%; height: auto; }
+.hgmap ul { margin: 4px 0 0; padding-left: 18px; }
+@media (max-width: 480px) { .hgmap { grid-template-columns: 1fr; } .hgmap figure { max-width: 380px; } }
+.hgsec h3 { margin: 18px 0 6px; }
+.hgitem { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px; padding: 6px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+.hgitem:first-of-type { border-top: 0; }
+.hgrefs { display: flex; flex-wrap: wrap; gap: 2px 6px; align-content: flex-start; justify-content: flex-end; text-align: right; }
+.hgrefs button { border: 0; background: none; padding: 2px 0; color: var(--accent); font-weight: 700; font-size: .86rem; cursor: pointer; }
+.hgitem .offen { font-style: italic; }
+@media (max-width: 480px) { .hgitem { grid-template-columns: 1fr; } .hgrefs { justify-content: flex-start; text-align: left; } }
+.extlink { display: inline-block; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; padding: 4px 0; }
+.extlink:hover { text-decoration: underline; }
+.impuls { background: var(--gold-soft); border-radius: 10px; padding: 10px 12px; font-size: .95rem; line-height: 1.45; }
+.also { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.also > div { margin-top: 6px; }
+.also .ref { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.also .ptext { display: inline; font-size: .92rem; color: var(--ink); }
+
+/* Spuren */
+.spur { cursor: pointer; }
+.spur .meta { font-size: .82rem; color: var(--muted); }
+.empty { border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 16px; color: var(--muted); }
+.overlay .sheet { max-width: 560px; }
+.toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; z-index: 30; font-size: .92rem; max-width: 90%; }
+@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade .25s ease both; }
+  @keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-in">
+      <span class="brand">Lebendiges Wort</span>
+      <span class="pill">Testversion</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" data-act="about-open" type="button">Über</button>
+    </div>
+  </header>
+  <main id="main" aria-live="polite"></main>
+  <nav class="bottom" aria-label="Hauptnavigation">
+    <div class="nav-in">
+      <button type="button" data-act="nav" data-view="weg" id="nav-weg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c0-5 6-5 6-10S8 6 8 3"/><path d="M16 3c0 3-4 4-4 8"/><circle cx="12" cy="21" r="0.8"/></svg>
+        Weg
+      </button>
+      <button type="button" data-act="nav" data-view="bibel" id="nav-bibel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>
+        Bibel
+      </button>
+      <button type="button" data-act="nav" data-view="spuren" id="nav-spuren">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z"/></svg>
+        Meine Spuren
+      </button>
+    </div>
+  </nav>
+</div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ---------- Grunddaten ---------- */
+const BOOKS = [
+ ["1. Mose","1Mo",0],["2. Mose","2Mo",0],["3. Mose","3Mo",0],["4. Mose","4Mo",0],["5. Mose","5Mo",0],
+ ["Josua","Jos",1],["Richter","Ri",1],["Ruth","Rt",1],["1. Samuel","1Sam",1],["2. Samuel","2Sam",1],["1. Könige","1Kön",1],["2. Könige","2Kön",1],["1. Chronika","1Chr",1],["2. Chronika","2Chr",1],["Esra","Esr",1],["Nehemia","Neh",1],["Esther","Est",1],
+ ["Hiob","Hi",2],["Psalmen","Ps",2],["Sprüche","Spr",2],["Prediger","Pred",2],["Hohelied","Hl",2],
+ ["Jesaja","Jes",3],["Jeremia","Jer",3],["Klagelieder","Kla",3],["Hesekiel","Hes",3],["Daniel","Dan",3],["Hosea","Hos",3],["Joel","Joel",3],["Amos","Am",3],["Obadja","Obd",3],["Jona","Jon",3],["Micha","Mi",3],["Nahum","Nah",3],["Habakuk","Hab",3],["Zephanja","Zef",3],["Haggai","Hag",3],["Sacharja","Sach",3],["Maleachi","Mal",3],
+ ["Matthäus","Mt",4],["Markus","Mk",4],["Lukas","Lk",4],["Johannes","Joh",4],
+ ["Apostelgeschichte","Apg",5],
+ ["Römer","Röm",6],["1. Korinther","1Kor",6],["2. Korinther","2Kor",6],["Galater","Gal",6],["Epheser","Eph",6],["Philipper","Phil",6],["Kolosser","Kol",6],["1. Thessalonicher","1Thess",6],["2. Thessalonicher","2Thess",6],["1. Timotheus","1Tim",6],["2. Timotheus","2Tim",6],["Titus","Tit",6],["Philemon","Phlm",6],["Hebräer","Hebr",6],["Jakobus","Jak",6],["1. Petrus","1Petr",6],["2. Petrus","2Petr",6],["1. Johannes","1Joh",6],["2. Johannes","2Joh",6],["3. Johannes","3Joh",6],["Judas","Jud",6],
+ ["Offenbarung","Offb",7]
+].map((b, i) => ({ nr: i + 1, name: b[0], abbr: b[1], g: b[2] }));
+const GROUPS = [
+ { name: "Gesetz", short: "Gesetz", nt: false },
+ { name: "Geschichte", short: "Geschichte", nt: false },
+ { name: "Weisheit und Lieder", short: "Weisheit", nt: false },
+ { name: "Propheten", short: "Propheten", nt: false },
+ { name: "Evangelien", short: "Evangelien", nt: true },
+ { name: "Apostelgeschichte", short: "Apg", nt: true },
+ { name: "Briefe", short: "Briefe", nt: true },
+ { name: "Offenbarung", short: "Offb", nt: true }
+];
+const POETRY = new Set([18, 19, 20, 22, 25]);
+const EPOCHS = [
+ { t: "Schöpfung und Anfang", r: "1Mo 1–11", b: 1, from: 1, to: 11 },
+ { t: "Die Väter", r: "1Mo 12–50", b: 1, from: 12, to: 50 },
+ { t: "Befreiung und Bund", r: "2Mo – 5Mo", b: 2, g: 0 },
+ { t: "Im verheißenen Land", r: "Jos – Rt", b: 6 },
+ { t: "Die Königszeit", r: "1Sam – 2Chr", b: 9 },
+ { t: "Propheten und Exil", r: "Jes – Mal", b: 23, g: 3 },
+ { t: "Rückkehr", r: "Esr – Est", b: 15 },
+ { t: "Jesus", r: "Mt – Joh", b: 40, g: 4 },
+ { t: "Die Gemeinde", r: "Apg – Jud", b: 44 },
+ { t: "Vollendung", r: "Offb", b: 66 }
+];
+const STEPS = ["Ankommen", "Hören", "Jesus begegnen", "Antworten", "Mitgehen"];
+const CRISIS = ["nicht mehr leben", "will sterben", "möchte sterben", "sterben will", "umbringen", "suizid", "selbstmord", "mich töten", "mir das leben", "keinen sinn mehr", "alles beenden", "lebensmüde", "nicht mehr aufwachen", "mir was antun", "mir etwas antun", "ritzen"];
+
+let META = null, THEMES = [];
+const textCache = {}, xrefCache = {};
+
+/* ---------- Speicher (nur dieser Browser) ---------- */
+const store = {
+  ok: true,
+  get(k, d) { try { const v = localStorage.getItem("lw." + k); return v == null ? d : JSON.parse(v); } catch (e) { this.ok = false; return d; } },
+  set(k, v) { try { localStorage.setItem("lw." + k, JSON.stringify(v)); return true; } catch (e) { this.ok = false; return false; } }
+};
+/* Notizen (notes), Wege und fehlende Themen liegen unverändert wie bisher; Schlagwörter (vtags) kommen getrennt dazu.
+   Alle Stellen sind nach der Verszählung ZAEHLUNG gespeichert, damit eine spätere Umstellung sie umrechnen kann. */
+const ZAEHLUNG = "englisch";
+let DATA = { wege: store.get("wege", []), notes: store.get("notes", {}), missing: store.get("missing", []), vtags: store.get("vtags", {}) };
+function saveData() { store.set("wege", DATA.wege); store.set("notes", DATA.notes); store.set("missing", DATA.missing); store.set("vtags", DATA.vtags); }
+function hasContent(d = DATA) { return (d.wege || []).length + Object.keys(d.notes || {}).length + Object.keys(d.vtags || {}).length > 0; }
+function snapshot(grund) { if (hasContent()) store.set("safe", { date: Date.now(), grund, data: JSON.parse(JSON.stringify(DATA)) }); }
+(function firstStart() {
+  if (!store.get("meta", null)) store.set("meta", { zaehlung: ZAEHLUNG, seit: Date.now() });
+  if (!store.get("safe", null)) snapshot("Stand vor dem Update mit Schlagwörtern");
+})();
+
+const S = {
+  view: "weg",
+  input: "",
+  matches: null,
+  crisis: false,
+  flow: store.get("flow", null),
+  bible: { level: "all", g: null, b: null, c: null, hl: null, fromWeg: false, hlCh: null },
+  panel: null,
+  sq: "", sfTag: "", sfBook: ""
+};
+function saveFlow() { store.set("flow", S.flow); }
+
+/* ---------- Hilfen ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const p2 = n => String(n).padStart(2, "0");
+const gcol = g => `var(--g${g})`;
+function chapName(b, c) { return (b === 19 ? "Psalm" : BOOKS[b - 1].name) + " " + c; }
+function refLabel(r) {
+  const [b, c, s, e] = r; const a = BOOKS[b - 1].abbr;
+  if (!s) return `${a} ${c}`;
+  return e && e !== s ? `${a} ${c},${s}–${e}` : `${a} ${c},${s}`;
+}
+function refKey(r) { return r.join("."); }
+function parseKey(k) { return k.split(".").map(Number); }
+function dateStr(ts) { try { return new Date(ts).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { return ""; } }
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+async function getText(b) {
+  if (!textCache[b]) textCache[b] = fetch(`data/text/${p2(b)}.json`).then(r => { if (!r.ok) throw new Error("text"); return r.json(); });
+  return textCache[b];
+}
+async function getXref(b) {
+  if (!xrefCache[b]) xrefCache[b] = fetch(`data/xref/${p2(b)}.json`).then(r => { if (!r.ok) throw new Error("xref"); return r.json(); });
+  return xrefCache[b];
+}
+async function versesOf(r) {
+  const [b, c, s, e] = r; const d = await getText(b); const ch = d.t[c - 1] || [];
+  const from = s || 1, to = e || s || ch.length; const out = [];
+  for (let v = from; v <= Math.min(to, ch.length); v++) out.push({ v, t: ch[v - 1] });
+  return out;
+}
+function versesHTML(list) { return list.map(x => `<sup>${x.v}</sup>${esc(x.t)}`).join(" "); }
+function ptext(r, cls = "ptext") { return `<div class="${cls}" data-text="${refKey(r)}">Text wird geladen …</div>`; }
+async function hydrate(root) {
+  const els = root.querySelectorAll("[data-text]");
+  for (const el of els) {
+    try { el.innerHTML = versesHTML(await versesOf(parseKey(el.dataset.text))); }
+    catch (e) { el.textContent = "Der Text konnte nicht geladen werden. Bitte die Seite neu laden."; }
+  }
+}
+/* ---------- Schlagwörter ---------- */
+const tagNorm = s => String(s || "").trim().replace(/\s+/g, " ");
+const tagKey = s => tagNorm(s).toLocaleLowerCase("de");
+const fold = s => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+const capFirst = s => s ? s.charAt(0).toLocaleUpperCase("de") + s.slice(1) : s;
+function tagsOf(k) { return DATA.vtags[k] || []; }
+function allTags() {
+  const m = new Map();
+  for (const arr of Object.values(DATA.vtags)) for (const t of arr) { const key = tagKey(t); const e = m.get(key) || { name: t, count: 0 }; e.count++; m.set(key, e); }
+  return [...m.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "de"));
+}
+function addTag(k, raw) {
+  const n = tagNorm(raw); if (!n) return false;
+  const ex = allTags().find(t => tagKey(t.name) === tagKey(n));
+  const name = ex ? ex.name : capFirst(n);
+  const arr = tagsOf(k); if (arr.some(t => tagKey(t) === tagKey(name))) return false;
+  DATA.vtags[k] = [...arr, name]; saveData(); return true;
+}
+function removeTag(k, name) {
+  const arr = tagsOf(k).filter(t => tagKey(t) !== tagKey(name));
+  if (arr.length) DATA.vtags[k] = arr; else delete DATA.vtags[k];
+  saveData();
+}
+function renameTag(oldName, newName) {
+  const ok = tagKey(oldName), nk = tagKey(newName);
+  const target = allTags().find(t => tagKey(t.name) === nk && nk !== ok);
+  const finalName = target ? target.name : capFirst(tagNorm(newName));
+  for (const k of Object.keys(DATA.vtags)) {
+    const out = [];
+    for (const t of DATA.vtags[k]) { const v = tagKey(t) === ok ? finalName : t; if (!out.some(x => tagKey(x) === tagKey(v))) out.push(v); }
+    DATA.vtags[k] = out;
+  }
+  if (tagKey(S.sfTag) === ok) S.sfTag = finalName;
+  saveData(); return finalName;
+}
+function deleteTagAll(name) {
+  for (const k of Object.keys(DATA.vtags)) removeTag(k, name);
+  if (tagKey(S.sfTag) === tagKey(name)) S.sfTag = "";
+}
+const stemT = s => tagKey(s).replace(/(en|e|n|s)$/, "");
+function tagSuggest(input, exclude) {
+  const q = tagKey(input);
+  const tags = allTags().filter(t => !exclude.some(x => tagKey(x) === tagKey(t.name)));
+  if (!q) return tags.slice(0, 3);
+  const st = stemT(input);
+  const score = t => {
+    const n = tagKey(t.name), tn = stemT(t.name);
+    if (n === q) return 9;
+    if (n.startsWith(q)) return 0;
+    if (n.includes(q)) return 1;
+    if ((st.length >= 3 && n.includes(st)) || (tn.length >= 3 && q.includes(tn))) return 2;
+    return 9;
+  };
+  return tags.map(t => [score(t), t]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].count - a[1].count).slice(0, 3).map(x => x[1]);
+}
+function tagBoxHTML(k) {
+  const tags = tagsOf(k);
+  return `<span class="label">Schlagwörter</span>
+    <div class="tagrow">${tags.length ? tags.map(t => `<span class="tagchip">${esc(t)}<button type="button" data-act="tag-remove" data-k="${k}" data-tag="${esc(t)}" aria-label="Schlagwort ${esc(t)} entfernen">×</button></span>`).join("") : `<span class="hint">Noch keine. Schlagwörter gehen auch ohne Notiz.</span>`}</div>
+    <div class="tagadd"><input id="tagin" class="field" type="text" data-tagin="${k}" placeholder="z. B. Gebet" autocomplete="off" enterkeyhint="done" aria-label="Schlagwort hinzufügen"><button class="btn small" type="button" data-act="tag-add" data-k="${k}">Hinzufügen</button></div>
+    <div id="tagsug" class="tagrow" aria-live="polite"></div>`;
+}
+function fillTagSug() {
+  const inp = $("#tagin"), box = $("#tagsug"); if (!inp || !box) return;
+  const k = inp.dataset.tagin, list = tagSuggest(inp.value, tagsOf(k));
+  box.innerHTML = list.length ? `<span class="hint">Deine Schlagwörter:</span>` + list.map(t => `<button type="button" class="tagpick" data-act="tag-pick" data-k="${k}" data-tag="${esc(t.name)}">+ ${esc(t.name)}</button>`).join("") : "";
+}
+function redrawTagBox(k, focus) {
+  const box = $("#tagbox"); if (!box) return;
+  box.innerHTML = tagBoxHTML(k);
+  if (focus) { const i = $("#tagin"); if (i) i.focus(); }
+  fillTagSug();
+}
+
+/* ---------- Suche: Notiztext, Schlagwort, Bibelstelle ---------- */
+let BOOKIDX = null;
+const BOOK_ALIAS = { 1: ["gen", "genesis"], 2: ["ex", "exodus"], 3: ["lev", "levitikus"], 4: ["num", "numeri"], 5: ["dtn", "deuteronomium"], 8: ["rut"], 19: ["psalm", "psalter"], 21: ["koh", "kohelet"], 22: ["hld"], 25: ["klgl"], 26: ["ez", "ezechiel"], 32: ["jona"], 40: ["mat", "matth"], 41: ["mar", "mark", "mr"], 42: ["luk"], 57: ["phlm"], 58: ["hebr"], 66: ["apk", "offenb"] };
+function bookIndex() {
+  if (BOOKIDX) return BOOKIDX;
+  const exact = new Map(), names = [];
+  BOOKS.forEach((bk, i) => {
+    const id = i + 1, full = fold(bk.name).replace(/[\s.]/g, "");
+    [fold(bk.abbr).replace(/[\s.]/g, ""), full, ...(BOOK_ALIAS[id] || [])].forEach(a => exact.set(a, id));
+    names.push([full, id]);
+  });
+  return (BOOKIDX = { exact, names });
+}
+function findBook(str) {
+  const n = fold(str).replace(/[\s.]/g, ""); if (!n) return 0;
+  const I = bookIndex(); if (I.exact.has(n)) return I.exact.get(n);
+  if (n.replace(/^\d/, "").length < 3) return 0;
+  const hits = I.names.filter(([f]) => f.startsWith(n));
+  return hits.length === 1 ? hits[0][1] : 0;
+}
+function parseRef(q) {
+  const m = String(q).trim().match(/^((?:[1-3]\.?\s*)?[A-Za-zÄÖÜäöüß]+\.?)\s*(\d+)?(?:\s*[,:]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/);
+  if (!m) return null;
+  const b = findBook(m[1]); if (!b || !META) return null;
+  const chs = META.verses[b] ? META.verses[b].length : 0;
+  if (!m[2]) return { b, exact: I_exactBook(m[1]) };
+  const c = +m[2]; if (c < 1 || c > chs) return null;
+  if (!m[3]) return { b, c };
+  const v = +m[3], e = m[4] ? Math.max(+m[4], v) : v;
+  return { b, c, v, e };
+}
+function I_exactBook(str) { return bookIndex().exact.has(fold(str).replace(/[\s.]/g, "")); }
+function inRef(r, ref) { return r[0] === ref.b && (!ref.c || r[1] === ref.c) && (!ref.v || (r[2] >= ref.v && r[2] <= ref.e)); }
+function refName(ref) { return !ref.c ? BOOKS[ref.b - 1].name : ref.v ? refLabel([ref.b, ref.c, ref.v, ref.e]) : chapName(ref.b, ref.c); }
+const bibleOrder = (a, b) => a.r[0] - b.r[0] || a.r[1] - b.r[1] || a.r[2] - b.r[2];
+function entries() {
+  const keys = new Set([...Object.keys(DATA.notes).filter(k => DATA.notes[k] && DATA.notes[k].text), ...Object.keys(DATA.vtags)]);
+  return [...keys].map(k => ({ k, r: parseKey(k), note: (DATA.notes[k] && DATA.notes[k].text) || "", tags: tagsOf(k) })).sort(bibleOrder);
+}
+function doSearch() {
+  const q = S.sq.trim(), ref = parseRef(q);
+  let list = entries();
+  if (S.sfTag) list = list.filter(e => e.tags.some(t => tagKey(t) === tagKey(S.sfTag)));
+  if (S.sfBook) list = list.filter(e => e.r[0] === +S.sfBook);
+  const nq = fold(q), textHit = e => fold(e.note).includes(nq) || e.tags.some(t => fold(t).includes(nq));
+  if (ref && ref.c) list = list.filter(e => inRef(e.r, ref));
+  else if (ref && ref.exact) list = list.filter(e => inRef(e.r, ref) || textHit(e));
+  else if (q) list = list.filter(textHit);
+  return { q, ref: ref && (ref.c || ref.exact) ? ref : null, list };
+}
+function markText(text, q) {
+  if (!q) return esc(text);
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+  return String(text).split(re).map((part, i) => i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+}
+function hitHTML(e, q) {
+  const [b, c, v] = e.r;
+  return `<div class="card hit">
+    <div class="row" style="gap:8px"><b>${refLabel(e.r)}</b>${e.tags.map(t => `<button type="button" class="tagf" data-act="tag-filter" data-tag="${esc(t)}" aria-pressed="${tagKey(t) === tagKey(S.sfTag)}">${esc(t)}</button>`).join("")}</div>
+    ${ptext([b, c, v, v])}
+    ${e.note ? `<div class="hitnote">${markText(e.note, q)}</div>` : ""}
+    <div class="row"><button class="btn small" type="button" data-act="open-verse" data-ref="${e.k}">Vers öffnen</button><button class="btn small quiet" type="button" data-act="read-context" data-ref="${b}.${c}.${v}.${v}">Im Zusammenhang lesen</button></div>
+  </div>`;
+}
+function searchResultsHTML() {
+  const active = S.sq.trim() || S.sfTag || S.sfBook;
+  if (!active) return "";
+  const { q, ref, list } = doSearch();
+  const refCard = ref ? `<div class="card row" style="justify-content:space-between"><span><b>${esc(refName(ref))}</b> in der Bibel</span><button class="btn small" type="button" data-act="${ref.c ? "read-context" : "zoom-book"}" ${ref.c ? `data-ref="${ref.b}.${ref.c}.${ref.v || 0}.${ref.e || 0}"` : `data-b="${ref.b}"`}>Aufschlagen</button></div>` : "";
+  const filt = [S.sfTag ? `Schlagwort „${esc(S.sfTag)}“` : "", S.sfBook ? `Buch ${esc(BOOKS[+S.sfBook - 1].name)}` : ""].filter(Boolean).join(" · ");
+  const head = `<div class="section-title" style="margin-top:14px"><h2>${list.length} ${list.length === 1 ? "Treffer" : "Treffer"}</h2><span class="hint">in biblischer Reihenfolge${filt ? " · " + filt : ""}</span></div>`;
+  const body = list.length ? `<div class="stack" style="gap:10px">${list.map(e => hitHTML(e, ref ? "" : q)).join("")}</div>`
+    : `<div class="empty">Keine eigenen Einträge gefunden. Suche nach einem Wort aus deiner Notiz, einem Schlagwort oder einer Stelle wie „Mk 1,35“.</div>`;
+  return `${refCard}${head}${body}${active ? `<button type="button" class="linkbtn" data-act="search-clear">Suche zurücksetzen</button>` : ""}`;
+}
+function refreshSearch() {
+  const box = $("#sres"); if (!box) return;
+  box.innerHTML = searchResultsHTML(); hydrate(box);
+  const rest = $("#spuren-rest"); if (rest) rest.hidden = !!(S.sq.trim() || S.sfTag || S.sfBook);
+}
+function searchCardHTML() {
+  const tags = allTags(), books = [...new Set(entries().map(e => e.r[0]))].sort((a, b) => a - b);
+  return `<div class="card stack" style="gap:10px">
+    <label class="label" for="sq" style="margin:0">Suchen in Notizen, Schlagwörtern und Bibelstellen</label>
+    <input id="sq" class="field" type="search" value="${esc(S.sq)}" placeholder="z. B. Wüste, zurück oder Mk 1" autocomplete="off" enterkeyhint="search">
+    <div class="filters">
+      <select id="sf-tag" class="field" aria-label="Nach Schlagwort filtern"><option value="">Alle Schlagwörter</option>${tags.map(t => `<option value="${esc(t.name)}" ${tagKey(t.name) === tagKey(S.sfTag) ? "selected" : ""}>${esc(t.name)} (${t.count})</option>`).join("")}</select>
+      <select id="sf-book" class="field" aria-label="Nach Buch filtern"><option value="">Alle Bücher</option>${books.map(b => `<option value="${b}" ${String(b) === String(S.sfBook) ? "selected" : ""}>${esc(BOOKS[b - 1].name)}</option>`).join("")}</select>
+    </div>
+  </div>`;
+}
+
+/* ---------- Eigene Adresse: offline, installierbar, Speicher schützen ---------- */
+const WEBAPP = !(window.claude && typeof window.claude.use === "function");
+const DATA_CACHE = "lw-data-1";
+const ALL_DATA = []; for (let b = 1; b <= 66; b++) ALL_DATA.push(`data/text/${p2(b)}.json`, `data/xref/${p2(b)}.json`);
+if (WEBAPP && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+}
+if (WEBAPP && navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
+async function offlineCount() {
+  try { const c = await caches.open(DATA_CACHE); const keys = await c.keys(); const names = new Set(keys.map(k => new URL(k.url).pathname.split("/data/")[1])); return ALL_DATA.filter(f => names.has(f.slice(5))).length; } catch (e) { return -1; }
+}
+async function deviceStateHTML() {
+  const n = await offlineCount();
+  let prot = null; try { prot = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) {}
+  const off = n < 0 ? "Offline-Speicher ist in diesem Browser nicht verfügbar." : n === ALL_DATA.length ? "Die ganze Bibel ist auf diesem Gerät gespeichert und geht auch ohne Internet." : n > 0 ? `Teilweise offline verfügbar: die Bücher, die du schon geöffnet hast.` : "Noch nichts offline gespeichert.";
+  const pr = prot === true ? "Deine Einträge sind vor dem automatischen Löschen durch den Browser geschützt." : prot === false ? "Schutz vor automatischem Löschen: noch nicht erteilt. Er kommt meist, wenn du die App auf dem Startbildschirm installierst. Sichere trotzdem regelmäßig." : "";
+  return `${off}${pr ? `<br>${pr}` : ""}`;
+}
+async function refreshDeviceState() { const el = $("#device-state"); if (el) el.innerHTML = await deviceStateHTML(); }
+async function saveOffline() {
+  const el = $("#device-state"), btn = $("#offline-btn"); if (btn) btn.disabled = true;
+  let done = 0;
+  try {
+    const c = await caches.open(DATA_CACHE);
+    for (let i = 0; i < ALL_DATA.length; i += 8) {
+      const part = ALL_DATA.slice(i, i + 8);
+      await Promise.all(part.map(async f => { try { if (!(await c.match(f))) { const r = await fetch(f, { cache: "no-cache" }); if (r.ok) await c.put(f, r); } done++; } catch (e) {} }));
+      if (el) el.textContent = `Wird gespeichert … ${Math.round(100 * done / ALL_DATA.length)} %`;
+    }
+  } catch (e) {}
+  if (done === ALL_DATA.length) toast("Die ganze Bibel ist jetzt offline verfügbar.");
+  else toast("Nicht alles ließ sich speichern. Bitte mit Internet noch einmal versuchen.");
+  if (btn) btn.disabled = false; refreshDeviceState();
+}
+
+/* ---------- Sichern und Wiederherstellen ---------- */
+function backupObj() {
+  return { app: "Lebendiges Wort", format: 2, zaehlung: ZAEHLUNG, stand: new Date().toISOString(), wege: DATA.wege, notes: DATA.notes, missing: DATA.missing, vtags: DATA.vtags };
+}
+function backupName() { const d = new Date(); return `lebendiges-wort-sicherung-${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.json`; }
+/* Dateien speichern: in Claude über die Download-Freigabe der Seite, sonst direkt im Browser */
+const DLP = (window.claude && typeof window.claude.use === "function") ? Promise.resolve().then(() => window.claude.use("downloads")).catch(() => null) : Promise.resolve(undefined);
+function backupDone() {
+  store.set("lastBackup", Date.now());
+  toast(`Sicherung gespeichert: ${backupName()}`);
+  if (S.view === "spuren") refreshSpurenBehind();
+}
+async function saveBackupFile() {
+  const txt = JSON.stringify(backupObj(), null, 1);
+  const dl = await Promise.race([DLP, new Promise(r => setTimeout(() => r(null), 4000))]);
+  if (dl) {
+    try { await dl.save({ filename: backupName(), data: txt }); backupDone(); return; }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") { toast("Sicherung abgebrochen. Es wurde nichts gespeichert."); return; }
+      if (code === "rate_limited") { toast("Bitte einen Moment warten und dann noch einmal tippen."); return; }
+    }
+  }
+  if (dl === undefined) {
+    try {
+      const url = URL.createObjectURL(new Blob([txt], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = backupName(); a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      backupDone(); return;
+    } catch (e) {}
+  }
+  copyText(txt, "Hier ließ sich keine Datei speichern. Die Sicherung ist stattdessen kopiert; füge sie in eine Notiz ein.");
+}
+function backupStateHTML() {
+  const t = store.get("lastBackup", 0);
+  if (!t) return hasContent() ? `<b>Noch keine Sicherung als Datei.</b> Bitte jetzt sichern, damit deine Notizen nicht verloren gehen.` : `Noch nichts zu sichern.`;
+  const days = Math.floor((Date.now() - t) / 864e5);
+  return `Letzte Sicherung: ${dateStr(t)}${days >= 14 ? ` · <b>vor ${days} Tagen, bitte neu sichern</b>` : ""}`;
+}
+function parseBackup(txt) {
+  const d = JSON.parse(txt);
+  if (!d || typeof d !== "object" || (!d.notes && !d.wege && !d.vtags)) throw new Error("keine Sicherung");
+  return { wege: Array.isArray(d.wege) ? d.wege : [], notes: d.notes && typeof d.notes === "object" ? d.notes : {}, missing: Array.isArray(d.missing) ? d.missing : [], vtags: d.vtags && typeof d.vtags === "object" ? d.vtags : {}, stand: d.stand || "", zaehlung: d.zaehlung || ZAEHLUNG };
+}
+function mergePlan(d) {
+  const ids = new Set(DATA.wege.map(w => w.id));
+  const newWege = d.wege.filter(w => w && !ids.has(w.id));
+  let newNotes = 0, bothNotes = 0;
+  for (const [k, v] of Object.entries(d.notes)) {
+    if (!v || !v.text) continue;
+    const cur = DATA.notes[k];
+    if (!cur || !cur.text) newNotes++;
+    else if (cur.text !== v.text && !cur.text.includes(v.text) && !v.text.includes(cur.text)) bothNotes++;
+  }
+  let newTags = 0;
+  for (const [k, arr] of Object.entries(d.vtags)) for (const t of arr || []) if (!tagsOf(k).some(x => tagKey(x) === tagKey(t))) newTags++;
+  const total = { notes: Object.values(d.notes).filter(v => v && v.text).length, wege: d.wege.length, tags: Object.values(d.vtags).reduce((a, x) => a + (x || []).length, 0) };
+  return { newWege: newWege.length, newNotes, bothNotes, newTags, total };
+}
+function applyMerge(d) {
+  snapshot("Stand vor der Wiederherstellung");
+  const ids = new Set(DATA.wege.map(w => w.id));
+  d.wege.forEach(w => { if (w && !ids.has(w.id)) DATA.wege.push(w); });
+  for (const [k, v] of Object.entries(d.notes)) {
+    if (!v || !v.text) continue;
+    const cur = DATA.notes[k];
+    if (!cur || !cur.text) DATA.notes[k] = v;
+    else if (cur.text === v.text || cur.text.includes(v.text)) continue;
+    else if (v.text.includes(cur.text)) DATA.notes[k] = v;
+    else DATA.notes[k] = { text: cur.text + "\n\n" + v.text, date: Math.max(cur.date || 0, v.date || 0) };
+  }
+  const seen = new Set(DATA.missing.map(m => m.text + "|" + m.date));
+  d.missing.forEach(m => { if (m && !seen.has(m.text + "|" + m.date)) DATA.missing.push(m); });
+  for (const [k, arr] of Object.entries(d.vtags)) for (const t of arr || []) addTagRaw(k, t);
+  DATA.wege.sort((a, b) => a.date - b.date);
+  saveData();
+}
+function addTagRaw(k, t) {
+  const n = tagNorm(t); if (!n) return;
+  const ex = allTags().find(x => tagKey(x.name) === tagKey(n));
+  const name = ex ? ex.name : n;
+  const arr = tagsOf(k); if (!arr.some(x => tagKey(x) === tagKey(name))) DATA.vtags[k] = [...arr, name];
+}
+let PENDING = null;
+const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function restorePreview(d) {
+  PENDING = d;
+  const P = mergePlan(d);
+  const nothing = !P.newWege && !P.newNotes && !P.bothNotes && !P.newTags;
+  openOverlay(`<div class="sheethead"><h2>Sicherung wiederherstellen</h2><button class="iconbtn" type="button" data-act="overlay-close">Abbrechen</button></div>
+    <div class="stack">
+      <p style="margin:0">Die Sicherung${d.stand ? ` vom ${dateStr(d.stand)}` : ""} enthält ${pl(P.total.notes, "Notiz", "Notizen")}, ${pl(P.total.wege, "Weg", "Wege")} und ${pl(P.total.tags, "Schlagwort-Eintrag", "Schlagwort-Einträge")}.</p>
+      ${nothing ? `<p class="hint" style="margin:0">Alles daraus ist auf diesem Gerät schon vorhanden.</p>` : `<ul style="margin:0;padding-left:20px">
+        ${P.newNotes ? `<li>${pl(P.newNotes, "Notiz kommt", "Notizen kommen")} neu dazu</li>` : ""}
+        ${P.newWege ? `<li>${pl(P.newWege, "Weg kommt", "Wege kommen")} neu dazu</li>` : ""}
+        ${P.newTags ? `<li>${pl(P.newTags, "Schlagwort kommt", "Schlagwörter kommen")} neu dazu</li>` : ""}
+        ${P.bothNotes ? `<li>Bei ${pl(P.bothNotes, "Vers", "Versen")} gibt es hier und in der Datei unterschiedliche Notizen. Beide Fassungen bleiben erhalten, untereinander.</li>` : ""}
+      </ul>`}
+      <p class="hint" style="margin:0">Was schon auf diesem Gerät ist, bleibt erhalten. Nichts wird gelöscht.</p>
+      <div class="row"><button class="btn" type="button" data-act="restore-do" ${nothing ? "disabled" : ""}>Wiederherstellen</button><button class="btn quiet" type="button" data-act="overlay-close">Abbrechen</button></div>
+    </div>`);
+}
+
+/* ---------- Schlagwörter verwalten ---------- */
+function tagAdminHTML(msg) {
+  const tags = allTags(), ed = S.tagEdit;
+  return `<div class="sheethead"><h2>Meine Schlagwörter</h2><button class="iconbtn" type="button" data-act="overlay-close">Fertig</button></div>
+    <div class="stack" style="gap:10px">
+      <p class="hint" style="margin:0">Umbenennen führt zusammen: Heißt ein Schlagwort danach wie ein anderes, werden beide eins.</p>
+      ${msg ? `<div class="safe">${msg}</div>` : ""}
+      ${tags.length ? tags.map(t => ed && tagKey(ed) === tagKey(t.name) ? `<div class="card stack" style="gap:8px">
+          <label class="label" for="tagnew" style="margin:0">„${esc(t.name)}“ umbenennen (${t.count} ${t.count === 1 ? "Vers" : "Verse"})</label>
+          <input id="tagnew" class="field" type="text" value="${esc(t.name)}" autocomplete="off" enterkeyhint="done">
+          <div class="row"><button class="btn small" type="button" data-act="tag-save">Speichern</button><button class="btn small quiet" type="button" data-act="tag-edit-cancel">Abbrechen</button><button class="btn small ghost" type="button" data-act="tag-del-ask" style="border-color:transparent">Überall entfernen</button></div>
+        </div>` : `<button type="button" class="bookrow" data-act="tag-edit" data-tag="${esc(t.name)}"><b>${esc(t.name)}</b><span class="hint">${t.count} ${t.count === 1 ? "Vers" : "Verse"} · ändern</span></button>`).join("")
+      : `<div class="empty">Noch keine Schlagwörter. Tippe beim Lesen auf einen Vers und vergib dort eines.</div>`}
+    </div>`;
+}
+
+/* ---------- Studienbibel: Einführungen und Hintergründe ---------- */
+let STUDYIDX = {}; const studyCache = {};
+function hasStudy(b, c) { const x = STUDYIDX[b]; return !!(x && x.chapters && x.chapters.includes(c)); }
+async function getStudy(b) { if (!studyCache[b]) studyCache[b] = fetch(`data/study/${p2(b)}.json`).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(d => d[String(b)]); return studyCache[b]; }
+function fmtStudy(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+function studyRefs(str, b, c) {
+  return String(str).split(";").map(x => x.trim()).filter(Boolean).map(piece => {
+    let m = piece.match(/^(\d+),(\d+)(?:\s*[–-]\s*(\d+))?$/), r = null;
+    if (m) r = [b, +m[1], +m[2], +(m[3] || m[2])];
+    else { const q = parseRef(piece.replace(/–/g, "-")); if (q && q.c) r = [q.b, q.c, q.v || 1, q.e || q.v || 1]; }
+    return r ? `<button type="button" data-act="study-ref" data-ref="${r.join(".")}" aria-label="${esc(refLabel(r))} im Zusammenhang lesen">${esc(piece)}</button>` : `<span>${esc(piece)}</span>`;
+  }).join("");
+}
+function studyItemHTML(it, b, c) {
+  return `<div class="hgitem"><div class="hgrefs">${studyRefs(it.ref, b, c)}</div><div>${fmtStudy(it.t)}${it.offen ? ` <span class="offen">Offen:</span> ${fmtStudy(it.offen)}` : ""}</div></div>`;
+}
+function studySheetHTML(d, b, c) {
+  const k = d.karte;
+  return `<div class="sheethead"><h2>${esc(d.title)}</h2><button class="iconbtn" type="button" data-act="overlay-close">Schließen</button></div>
+    <div class="stack" style="gap:8px">
+      <p class="hint" style="margin:0">${esc(d.lead)}</p>
+      ${k ? `<div class="hgmap"><figure><img src="${esc(k.src)}" width="${k.w}" height="${k.h}" alt="${esc(k.alt)}" loading="lazy"></figure><div><span class="label">${esc(k.titel || "")}</span><ul>${(k.legende || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : ""}
+      ${d.sections.map(sec => `<div class="hgsec"><h3>${esc(sec.h)}</h3>${sec.items.map(it => studyItemHTML(it, b, c)).join("")}</div>`).join("")}
+      ${d.hinein && d.hinein.length ? `<div class="hgsec"><h3>Zum Hineinversetzen</h3>${d.hinein.map(it => studyItemHTML(it, b, c)).join("")}</div>` : ""}
+      <p class="hint" style="margin-top:14px">Tippe auf eine Stellenangabe, um den Vers im Zusammenhang zu lesen.</p>
+      ${d.quellen ? `<p class="hint" style="margin:0"><b>Quellen:</b> ${esc(d.quellen)}</p>` : ""}
+    </div>`;
+}
+async function openStudy(b, c) {
+  try {
+    const d = await getStudy(b); const ch = d && d.chapters && d.chapters[String(c)];
+    if (!ch) throw new Error();
+    $("#layer").innerHTML = `<div class="scrim overlay study" data-act="overlay-scrim"><div class="sheet fade" role="dialog" aria-modal="true" aria-label="${esc(ch.title)}">${studySheetHTML(ch, b, c)}</div></div>`;
+  } catch (e) { toast("Der Hintergrund konnte nicht geladen werden. Bitte die Seite neu laden."); }
+}
+
+/* ---------- Link: Stelle in heutigem Deutsch (NeÜ bei ERF Bibleserver) ---------- */
+const BS_NAMES = ["1.Mose","2.Mose","3.Mose","4.Mose","5.Mose","Josua","Richter","Rut","1.Samuel","2.Samuel","1.Könige","2.Könige","1.Chronik","2.Chronik","Esra","Nehemia","Ester","Hiob","Psalm","Sprüche","Prediger","Hohelied","Jesaja","Jeremia","Klagelieder","Hesekiel","Daniel","Hosea","Joel","Amos","Obadja","Jona","Micha","Nahum","Habakuk","Zefanja","Haggai","Sacharja","Maleachi","Matthäus","Markus","Lukas","Johannes","Apostelgeschichte","Römer","1.Korinther","2.Korinther","Galater","Epheser","Philipper","Kolosser","1.Thessalonicher","2.Thessalonicher","1.Timotheus","2.Timotheus","Titus","Philemon","Hebräer","Jakobus","1.Petrus","2.Petrus","1.Johannes","2.Johannes","3.Johannes","Judas","Offenbarung"];
+function neuLink(b, c, v) {
+  const href = "https://www.bibleserver.com/NE%C3%9C/" + encodeURIComponent(BS_NAMES[b - 1] + c + (v ? "," + v : ""));
+  return `<a class="extlink" href="${href}" target="_blank" rel="noopener">In heutigem Deutsch lesen (NeÜ) ↗</a>`;
+}
+
+/* ---------- Zurück: Verlauf der Bibel-Wege ---------- */
+let HIST = [], restoring = false;
+function snapOf() {
+  return { view: S.view, bible: JSON.parse(JSON.stringify(S.bible)), panel: S.panel && S.panel.ref ? { ref: S.panel.ref.slice(), thread: S.panel.thread.map(r => r.slice()), sel: S.panel.sel || 0, all: !!S.panel.all } : null };
+}
+const snapKey = s => JSON.stringify({ v: s.view, b: s.view === "bibel" ? s.bible : null, p: s.panel });
+function pushHist() {
+  if (restoring || (S.view !== "bibel" && S.view !== "spuren")) return;
+  const s = snapOf(); s.y = window.scrollY;
+  if (HIST.length && snapKey(HIST[HIST.length - 1]) === snapKey(s)) { HIST[HIST.length - 1].y = s.y; return; }
+  HIST.push(s); if (HIST.length > 80) HIST.shift();
+}
+function peekBack() {
+  const cur = snapKey(snapOf());
+  for (let i = HIST.length - 1; i >= 0; i--) if (snapKey(HIST[i]) !== cur) return HIST[i];
+  return null;
+}
+function snapLabel(s) {
+  if (s.view === "spuren") return "Meine Spuren";
+  if (s.panel) return refLabel(s.panel.ref);
+  const B = s.bible;
+  if (B.level === "chapter") return B.hl ? refLabel([B.b, B.c, B.hl[0], B.hl[1]]) : chapName(B.b, B.c);
+  if (B.level === "book") return BOOKS[B.b - 1].name;
+  if (B.level === "group") return GROUPS[B.g].name;
+  return "Überblick";
+}
+function backLink(inPanel) {
+  const t = peekBack(); if (!t) return "";
+  if (inPanel && !t.panel && t.view === "bibel" && t.bible.level === "chapter" && S.panel && t.bible.b === S.panel.ref[0] && t.bible.c === S.panel.ref[1]) return "";
+  return `<button type="button" class="backlink${inPanel ? "" : " float"}" data-act="back" aria-label="Zurück: ${esc(snapLabel(t))}">‹ <span>Zurück: ${esc(snapLabel(t))}</span></button>`;
+}
+async function goBack() {
+  const cur = snapKey(snapOf());
+  while (HIST.length && snapKey(HIST[HIST.length - 1]) === cur) HIST.pop();
+  const s = HIST.pop(); if (!s) return;
+  restoring = true;
+  try {
+    S.panel = null; $("#layer").innerHTML = "";
+    if (s.view === "spuren") { go("spuren"); return; }
+    Object.assign(S.bible, s.bible);
+    S.view = "bibel"; try { history.replaceState(null, "", "#bibel"); } catch (e) {}
+    render();
+    if (!(S.bible.level === "chapter" && S.bible.hl)) window.scrollTo({ top: s.y || 0 });
+    if (s.panel) await openPanel(s.panel.ref, true, s.panel);
+  } finally { restoring = false; }
+}
+
+/* ---------- Was verbindet zwei Verse? ---------- */
+const STOP = new Set(("und der die das den dem des ein eine einen einem einer eines ist sind war waren wird werden wurde wurden ward sei seid sein seine seinen seinem seiner seines ihr ihre ihren ihrem ihrer ihres euer eure euren eurem eurer unser unsere unseren unserem unserer mein meine meinen meinem meiner dein deine deinen deinem deiner ich du er sie es wir mich dich sich uns euch mir dir ihm ihn ihnen nicht kein keine keinen auch aber denn so da daß dass wie als wenn ob oder auf aus bei mit nach von vor zu zum zur in im an am um über unter durch für gegen ohne bis hat haben hatte hatten habe hast habt was wer wo welche welcher welches welchen welchem dieser diese dieses diesen diesem jener jene alle allen aller alles all nun doch noch schon sehr also siehe spricht sprach sprachen sprechen sagte sagt sage sagen gesagt antwortete antworteten nur hin her dort hier dann wieder ja nein man viel viele etwas nichts gleichwie gleich kam kamen kommt kommen ging gingen geht gehen tat tut tun will wollen wollte soll sollen sollst sollt kann können konnte muß müssen darum deshalb deswegen weil damit sondern einander selbst jeder jede jedes jeden ganz ganze ganzen mehr wider gen samt jetzt heute gott gottes götter herr herrn jehova christus christi christum jesus jesu daselbst dahin daher davon dazu darauf darin wahrlich amen wohl steht stehen stand standen stehet geschrieben geben gab gegeben gibt nehmen nahm genommen lassen ließ machen gemacht gewesen worden sehet tage").split(" "));
+const words = t => (String(t).match(/[A-Za-zÄÖÜäöüß]+/g) || []);
+function wordMatch(a, b) {
+  if (a === b) return a.length >= 3;
+  let l = 0; const n = Math.min(a.length, b.length);
+  while (l < n && a[l] === b[l]) l++;
+  return l >= 4 && l >= n - 2;
+}
+function sharedWords(ta, tb) {
+  const A = [...new Set(words(ta).map(w => w.toLowerCase()).filter(w => w.length >= 3 && !STOP.has(w)))];
+  const Bw = [...new Set(words(tb).map(w => w.toLowerCase()).filter(w => w.length >= 3 && !STOP.has(w)))];
+  const inA = new Set(), inB = new Set();
+  for (const a of A) for (const b of Bw) if (wordMatch(a, b)) { inA.add(a); inB.add(b); }
+  return { inA, inB };
+}
+function markHTML(list, set) {
+  return list.map(x => `<sup>${x.v}</sup>` + String(x.t).split(/([A-Za-zÄÖÜäöüß]+)/).map(part => set.has(part.toLowerCase()) ? `<mark>${esc(part)}</mark>` : esc(part)).join("")).join(" ");
+}
+function quotedPart(t) { const m = String(t).match(/["„“]([^"„“”]{8,})["“”]/g); return m ? m.join(" ") : ""; }
+function linkKind(ra, ta, rb, tb, sh) {
+  const n = Math.min(sh.inA.size, sh.inB.size);
+  const otA = ra[0] < 40, otB = rb[0] < 40;
+  if (otA !== otB) {
+    const nt = otA ? tb : ta, ot = otA ? ta : tb;
+    const q = quotedPart(nt);
+    if (q) { const s2 = sharedWords(q, ot); if (Math.min(s2.inA.size, s2.inB.size) >= 2) return "zitat"; }
+  }
+  const gos = b => b >= 40 && b <= 43;
+  if (gos(ra[0]) && gos(rb[0]) && ra[0] !== rb[0] && n >= 3) return "parallel";
+  if (n >= 1) return "wort";
+  return "inhalt";
+}
+function whyHTML(kind, sh, ta) {
+  const shown = words(ta).filter((w, i, arr) => sh.inA.has(w.toLowerCase()) && arr.findIndex(x => x.toLowerCase() === w.toLowerCase()) === i).slice(0, 6);
+  const list = shown.map(w => `<mark>${esc(w)}</mark>`).join(", ");
+  if (kind === "zitat") return `<span class="tag">Zitat</span>Das Neue Testament zitiert hier das Alte.${list ? ` Gemeinsam: ${list}` : ""}`;
+  if (kind === "parallel") return `<span class="tag">Parallelbericht</span>Ein anderes Evangelium erzählt hier Ähnliches.${list ? ` Gemeinsam: ${list}` : ""}`;
+  if (kind === "wort") return `<span class="tag">Gemeinsame Worte</span>${list}`;
+  return `<span class="tag">Verwandter Gedanke</span>Ohne gleiche Wörter. Lies beide Verse und entdecke, was sie verbindet.`;
+}
+async function fillPanelTexts() {
+  const P = S.panel; if (!P || !P.ref) return;
+  const sel = P.sel, it = P.items[sel];
+  const cEl = $("#ctext"), lEl = $("#ltext"), wEl = $("#why");
+  try {
+    const [b, c, v] = P.ref;
+    const A = await versesOf([b, c, v, v]);
+    if (!it) { if (S.panel === P && cEl) cEl.innerHTML = versesHTML(A); return; }
+    const L = await versesOf([it.b, it.c, it.v, it.e]);
+    if (S.panel !== P || P.sel !== sel) return;
+    const ta = A.map(x => x.t).join(" "), tb = L.map(x => x.t).join(" ");
+    const sh = sharedWords(ta, tb);
+    const kind = linkKind(P.ref, ta, [it.b, it.c, it.v], tb, sh);
+    if (cEl) cEl.innerHTML = markHTML(A, sh.inA);
+    if (lEl) lEl.innerHTML = markHTML(L, sh.inB);
+    if (wEl) wEl.innerHTML = whyHTML(kind, sh, ta);
+  } catch (e) { if (cEl) cEl.textContent = "Der Text konnte nicht geladen werden. Bitte die Seite neu laden."; }
+}
+function coreCount(items) {
+  if (items.length <= 3) return items.length;
+  const top = items[0].votes; let n = 0;
+  while (n < items.length && n < 5 && items[n].votes >= Math.max(2, top * 0.2)) n++;
+  return Math.max(3, n);
+}
+
+function themeById(id) { return THEMES.find(t => t.id === id); }
+
+/* ---------- Ansicht: Weg ---------- */
+function matchThemes(text) {
+  const t = " " + text.toLowerCase().replace(/[.,!?;:()"„“]/g, " ").replace(/\s+/g, " ") + " ";
+  const crisis = CRISIS.some(k => t.includes(k));
+  const scored = THEMES.map(th => ({ th, s: th.kw.reduce((n, k) => n + (t.includes(k) ? 1 : 0), 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  return { crisis, list: scored.slice(0, 3).map(x => x.th) };
+}
+function crisisBox() {
+  return `<div class="crisis fade" role="alert">
+    <h2>Das klingt sehr schwer. Du musst das nicht allein tragen.</h2>
+    <p style="margin:8px 0 0">Bitte sprich mit einem Menschen. Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym:</p>
+    <div class="nums">
+      <span><a href="tel:08001110111">0800 111 0 111</a></span>
+      <span><a href="tel:08001110222">0800 111 0 222</a></span>
+      <span><a href="tel:116123">116 123</a></span>
+    </div>
+    <p style="margin:10px 0 0">Bei akuter Gefahr: <a href="tel:112">112</a></p>
+  </div>`;
+}
+function tileHTML(th, match) {
+  return `<button type="button" class="tile${match ? " match" : ""}" data-act="theme-pick" data-id="${th.id}"><b>${esc(th.title)}</b><span>${esc(th.sub)}</span></button>`;
+}
+function renderWegStart() {
+  const m = S.matches;
+  let res = "";
+  if (S.crisis) res += crisisBox();
+  if (m && m.length) {
+    res += `<div class="stack fade"><h2>Passt eines davon?</h2><div class="tiles">${m.map(th => tileHTML(th, true)).join("")}</div></div>`;
+  } else if (m && !m.length && !S.crisis) {
+    res += `<div class="card fade"><b>Dazu gibt es in der Testversion noch kein eigenes Thema.</b><p class="hint" style="margin:6px 0 0">Wähle eines, das am nächsten kommt. Dein Stichwort habe ich unter „Meine Spuren“ notiert, damit das Thema später ergänzt werden kann.</p></div>`;
+  }
+  return `<section class="stack">
+    <div>
+      <h1>Was beschäftigt dich gerade?</h1>
+      <p class="lead">Vom Alltag auf den Weg zu Jesus, in fünf Schritten. Schreib einfach los, ein Wort oder ein Satz genügt.</p>
+      <form class="ask" id="askform" autocomplete="off">
+        <label for="ask" class="sr" style="position:absolute;left:-9999px">Was beschäftigt dich?</label>
+        <input id="ask" class="field" type="text" placeholder="z. B. Ich bin traurig" value="${esc(S.input)}" enterkeyhint="go">
+        <button class="btn" type="submit">Weiter</button>
+      </form>
+    </div>
+    ${res}
+    <div class="stack">
+      <h2>Was fühlst du?</h2>
+      <div class="tiles">${THEMES.filter(th => th.cat === "gefuehl").map(th => tileHTML(th, false)).join("")}</div>
+    </div>
+    <div class="stack">
+      <h2>Worum geht es?</h2>
+      <div class="tiles">${THEMES.filter(th => th.cat !== "gefuehl").map(th => tileHTML(th, false)).join("")}</div>
+    </div>
+    ${S.flow ? `<div class="card row"><span style="flex:1">Du warst unterwegs: <b>${esc(themeById(S.flow.themeId)?.title || "")}</b>, Schritt ${S.flow.step + 1}.</span><button class="btn small" data-act="flow-resume" type="button">Weitergehen</button></div>` : ""}
+  </section>`;
+}
+function stepsBar(step) {
+  return `<div class="steps" role="list">${STEPS.map((n, i) => `<button type="button" role="listitem" data-act="step-go" data-i="${i}" class="${i < step ? "done" : ""} ${i === step ? "cur" : ""} ${i === 2 ? "jesus" : ""}" aria-current="${i === step ? "step" : "false"}"><i></i><small>${i + 1} · ${n}</small></button>`).join("")}</div>`;
+}
+function passageCard(p, kind) {
+  const r = p.ref;
+  const first = [r[0], r[1], r[2]];
+  return `<div class="passage">
+    <div class="row" style="gap:8px"><span class="chip">${esc(p.type)}</span><span class="ref">${refLabel(r)}</span></div>
+    ${ptext(r)}
+    ${p.ctx || p.also ? `<div class="ctx">${p.ctx ? `<b>Zusammenhang:</b> ${esc(p.ctx)}` : ""}${p.also ? `<div class="also"><b>Dazu passt:</b>${p.also.map(a => `<div><span class="ref">${refLabel(a)}</span>${ptext(a)}</div>`).join("")}</div>` : ""}</div>` : ""}
+    <div class="row">
+      <button class="btn small quiet" type="button" data-act="read-context" data-ref="${refKey(r)}">Im Zusammenhang lesen</button>
+      <button class="btn small ghost" type="button" data-act="open-verse" data-ref="${refKey(first)}" style="border-color:transparent">Verbindungen</button>
+    </div>
+  </div>`;
+}
+function renderFlow() {
+  const f = S.flow, th = themeById(f.themeId);
+  let body = "";
+  if (f.step === 0) {
+    body = `<div class="card stack">
+      <p style="margin:0">Du bist mit dem Thema <b>${esc(th.title)}</b> hier. Gott kennt dich schon, bevor du ein Wort sagst.</p>
+      <div><label class="label" for="f-ank">Magst du in eigenen Worten sagen, was dich bewegt?</label>
+      <textarea id="f-ank" class="field" data-field="ankommen" placeholder="Nur für dich, freiwillig">${esc(f.ankommen || "")}</textarea>
+      <p class="hint">Bleibt nur in diesem Browser auf deinem Gerät.</p></div>
+      ${th.help ? `<p class="hint" style="margin:0">Wenn es dir sehr schlecht geht: Die TelefonSeelsorge ist rund um die Uhr erreichbar, kostenlos und anonym, unter 0800 111 0 111, 0800 111 0 222 oder 116 123. Bei akuter Gefahr: 112.</p>` : ""}
+    </div>`;
+  } else if (f.step === 1) {
+    body = `<p class="lead" style="margin:0 0 10px">Stellen, in denen Menschen Ähnliches erleben, klagen, hoffen oder getröstet werden. Lass dir Zeit.</p>
+      <div class="card stack">${th.p.map(p => passageCard(p)).join("")}</div>`;
+  } else if (f.step === 2) {
+    body = `<p class="lead" style="margin:0 0 10px">Jesus ist der Weg zum Vater. So begegnet er diesem Thema:</p>
+      <div class="stack">${th.j.map(j => `<div class="jesus-card">
+        <div class="row" style="gap:8px"><span class="chip gold">Jesus</span><span class="ref">${refLabel(j.ref)}</span></div>
+        <h3 style="margin:6px 0 0">${esc(j.title)}</h3>
+        ${ptext(j.ref)}
+        ${j.ctx ? `<div class="ctx"><b>Zusammenhang:</b> ${esc(j.ctx)}</div>` : ""}
+        <button class="btn small quiet" type="button" data-act="read-context" data-ref="${refKey(j.ref)}">Im Zusammenhang lesen</button>
+      </div>`).join("")}
+      <div class="card"><div class="question">${esc(th.q)}</div></div></div>`;
+  } else if (f.step === 3) {
+    const art = f.antwortArt || "Gebet";
+    body = `<div class="card stack">
+      <div><span class="label">Deine Worte an Gott</span>
+      <div class="seg" role="group" aria-label="Art der Antwort">${["Gebet", "Gedanke", "Frage"].map(a => `<button type="button" data-act="art" data-a="${a}" aria-pressed="${a === art}">${a}</button>`).join("")}</div></div>
+      ${th.aq ? `<div class="impuls">${esc(th.aq)}</div>` : ""}
+      <textarea id="f-ant" class="field" data-field="antwort" placeholder="${art === "Gebet" ? "Herr, …" : art === "Frage" ? "Ich frage mich …" : "Mir geht durch den Kopf …"}" aria-label="Deine Worte">${esc(f.antwort || "")}</textarea>
+      <p class="hint">Du kannst auch einfach still werden und weitergehen.</p>
+    </div>`;
+  } else if (f.step === 4) {
+    const opts = [...th.p.map(p => ({ ref: p.ref, type: p.type })), ...th.j.map(j => ({ ref: j.ref, type: "Jesus" }))];
+    const cur = f.mitnehmen || { kind: "ref", ref: th.m };
+    const curKey = cur.kind === "ref" ? refKey(cur.ref) : "own";
+    const mKey = refKey(th.m);
+    const list = th.w ? th.w : [{ ref: th.m, type: "Vorschlag" }, ...opts.filter(o => refKey(o.ref) !== mKey)].slice(0, 3);
+    const keys = list.map(o => refKey(o.ref));
+    const checkedKey = curKey === "own" || keys.includes(curKey) ? curKey : keys[0];
+    body = `<div class="card stack">
+      <div><span class="label">Ein Wort zum Mitnehmen</span><p class="hint" style="margin:0 0 8px">Ein Satz für den Tag, zurück in den Alltag, aber für Gott. Drei Vorschläge, oder ein eigener Satz.</p>
+      <div class="stack" style="gap:8px">
+      ${list.map((o, i) => `<label class="opt"><input type="radio" name="mit" value="${refKey(o.ref)}" ${checkedKey === refKey(o.ref) ? "checked" : ""}><span style="flex:1"><span class="row" style="gap:8px"><span class="chip${o.type === "Jesus" ? " gold" : ""}">${esc(o.type)}</span><b>${refLabel(o.ref)}</b></span>${ptext(o.ref)}</span></label>`).join("")}
+      <label class="opt"><input type="radio" name="mit" value="own" ${curKey === "own" ? "checked" : ""}><span style="flex:1"><b>Eigener Satz</b><input class="field" style="margin-top:6px" type="text" data-field="ownWord" value="${esc(f.ownWord || "")}" placeholder="Was nimmst du mit?" aria-label="Eigener Satz"></span></label>
+      </div></div>
+      <div><label class="label" for="f-schritt">Ein kleiner Schritt heute (freiwillig)</label>
+      <input id="f-schritt" class="field" type="text" data-field="schritt" value="${esc(f.schritt || "")}" placeholder="z. B. Ich rufe heute Abend jemanden an."></div>
+    </div>`;
+  }
+  const last = f.step === 4;
+  return `<section class="fade">
+    <div class="flowhead"><h1>${esc(th.title)}</h1><button class="iconbtn" type="button" data-act="flow-cancel">Beenden</button></div>
+    ${stepsBar(f.step)}
+    <p class="stepname">Schritt ${f.step + 1} von 5 · ${STEPS[f.step]}</p>
+    ${body}
+    <div class="flowfoot">
+      <button class="btn quiet" type="button" data-act="step-prev" ${f.step === 0 ? "disabled" : ""}>Zurück</button>
+      ${last ? `<button class="btn" type="button" data-act="flow-finish">Weg abschließen</button>` : `<button class="btn" type="button" data-act="step-next">Weiter</button>`}
+    </div>
+  </section>`;
+}
+function renderDone(w) {
+  const th = themeById(w.themeId);
+  const word = w.mitnehmen.kind === "ref" ? `<div class="row" style="gap:8px"><b>${refLabel(w.mitnehmen.ref)}</b></div>${ptext(w.mitnehmen.ref)}` : `<div class="ptext">${esc(w.mitnehmen.text)}</div>`;
+  return `<section class="stack fade">
+    <h1>Geh mit diesem Wort in deinen Tag</h1>
+    <div class="word">${word}</div>
+    ${w.schritt ? `<div class="card"><span class="label">Dein kleiner Schritt</span>${esc(w.schritt)}</div>` : ""}
+    <div class="row">
+      <button class="btn" type="button" data-act="copy-word">Wort kopieren</button>
+      ${w.mitnehmen.kind === "ref" ? `<button class="btn quiet" type="button" data-act="read-context" data-ref="${refKey(w.mitnehmen.ref)}">Weiterlesen</button>` : ""}
+      <button class="btn ghost" type="button" data-act="restart">Neuer Gedanke</button>
+    </div>
+    <p class="hint">Gespeichert unter „Meine Spuren“ (${esc(th.title)}, ${dateStr(w.date)}).</p>
+  </section>`;
+}
+
+/* ---------- Ansicht: Bibel (Zoom) ---------- */
+function crumbs() {
+  const B = S.bible; const parts = [];
+  const item = (label, act, extra = "") => `<button type="button" data-act="${act}" ${extra}>${esc(label)}</button>`;
+  if (B.level === "all") parts.push(`<span class="here">Bibel</span>`);
+  else {
+    parts.push(item("Bibel", "zoom-all"));
+    const g = B.level === "group" ? B.g : BOOKS[B.b - 1].g;
+    parts.push(`<span class="sep">›</span>`);
+    if (B.level === "group") parts.push(`<span class="here">${esc(GROUPS[g].name)}</span>`);
+    else {
+      parts.push(item(GROUPS[g].name, "zoom-group", `data-g="${g}"`));
+      parts.push(`<span class="sep">›</span>`);
+      if (B.level === "book") parts.push(`<span class="here">${esc(BOOKS[B.b - 1].name)}</span>`);
+      else {
+        parts.push(item(BOOKS[B.b - 1].name, "zoom-book", `data-b="${B.b}"`));
+        parts.push(`<span class="sep">›</span><span class="here">Kap. ${B.c}</span>`);
+      }
+    }
+  }
+  const out = B.level !== "all" ? `<button type="button" class="iconbtn out" data-act="zoom-out" aria-label="Eine Ebene herauszoomen">− Überblick</button>` : "";
+  return `${backLink()}<nav class="crumbs" aria-label="Ebenen">${parts.join("")}${out}</nav>`;
+}
+function backbar() {
+  if (!(S.bible.fromWeg && S.flow)) return "";
+  return `<div class="backbar"><span>Du liest im Zusammenhang. Dein Weg wartet bei Schritt ${S.flow.step + 1}.</span><button class="btn small" type="button" data-act="back-weg">Zurück zum Weg</button></div>`;
+}
+function chapterCount(b) { return META.verses[b].length; }
+function bookWeight(b) { return META.heat[b].reduce((a, n) => a + n, 0); }
+function netSVG() {
+  const W = 1000, axisY = 300, barH = 14;
+  const caps = BOOKS.map(b => chapterCount(b.nr));
+  const total = caps.reduce((a, n) => a + n, 0);
+  const minW = 3, free = W - 20 - minW * 66;
+  let x = 10; const pos = {};
+  BOOKS.forEach((b, i) => { const w = minW + free * caps[i] / total; pos[b.nr] = { x, w, c: x + w / 2 }; x += w; });
+  const maxW = Math.max(...META.arcs.map(a => a[2]));
+  let arcs = "";
+  const arcsSorted = META.arcs.slice().sort((a, b) => a[2] - b[2]);
+  for (const [a, b, w] of arcsSorted) {
+    const x1 = pos[a].c, x2 = pos[b].c, r = (x2 - x1) / 2;
+    const ntA = a >= 40, ntB = b >= 40;
+    const col = ntA && ntB ? "var(--g4)" : (!ntA && !ntB ? "var(--g0)" : "var(--accent)");
+    const sw = (0.4 + 3.2 * Math.sqrt(w / maxW)).toFixed(2);
+    arcs += `<path d="M${x1.toFixed(1)} ${axisY}A${r.toFixed(1)} ${Math.min(r, axisY - 10).toFixed(1)} 0 0 1 ${x2.toFixed(1)} ${axisY}" style="fill:none;stroke:${col};stroke-width:${sw};stroke-opacity:.38"/>`;
+  }
+  let bars = "", labels = "";
+  BOOKS.forEach(b => {
+    const p = pos[b.nr];
+    bars += `<rect class="bk" data-act="zoom-book" data-b="${b.nr}" x="${p.x.toFixed(1)}" y="${axisY + 2}" width="${Math.max(1, p.w - 1).toFixed(1)}" height="${barH}" rx="2" style="fill:${gcol(b.g)}"><title>${esc(b.name)}</title></rect>`;
+  });
+  GROUPS.forEach((g, gi) => {
+    const bs = BOOKS.filter(b => b.g === gi);
+    const x1 = pos[bs[0].nr].x, x2 = pos[bs[bs.length - 1].nr].x + pos[bs[bs.length - 1].nr].w;
+    const ly = axisY + barH + (gi === 5 || gi === 7 ? 48 : 26);
+    labels += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${ly}" text-anchor="middle" style="font: 700 20px var(--font-ui); fill: var(--muted)">${esc(g.short)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${axisY + barH + 58}" role="img" aria-label="Netz der Querverweise zwischen den 66 Büchern der Bibel">${arcs}${bars}${labels}</svg>`;
+}
+function renderBibleAll() {
+  const total = (Math.round(META.xrefTotal / 1000) * 1000).toLocaleString("de-DE");
+  return `<section class="fade">
+    <h1>Die ganze Bibel</h1>
+    <p class="lead">Vom Überblick bis zum einzelnen Vers. Tippe auf einen Abschnitt des großen Bogens, ein Buch im Netz oder eine Buchgruppe.</p>
+    <div class="section-title"><h2>Der große Bogen</h2><span class="hint">nach rechts wischen</span></div>
+    <div class="epochs">${EPOCHS.map((e, i) => `<button type="button" class="epoch" data-act="epoch" data-i="${i}"><i style="background:${gcol(BOOKS[e.b - 1].g)}"></i><b>${esc(e.t)}</b><small>${esc(e.r)}</small></button>`).join("")}</div>
+    <div class="section-title"><h2>Das Netz</h2></div>
+    <div class="netwrap">${netSVG()}
+      <div class="legend"><span><i style="background:var(--g0)"></i>innerhalb Altes Testament</span><span><i style="background:var(--accent)"></i>zwischen Altem und Neuem Testament</span><span><i style="background:var(--g4)"></i>innerhalb Neues Testament</span></div>
+    </div>
+    <p class="hint">Jeder Bogen verbindet zwei Bücher; je dicker, desto mehr Verweise. Gezeigt sind die stärksten Verbindungen aus rund ${total} Querverweisen.</p>
+    <div class="section-title"><h2>Buchgruppen</h2></div>
+    <div class="groups">${GROUPS.map((g, gi) => {
+      const bs = BOOKS.filter(b => b.g === gi); const ch = bs.reduce((a, b) => a + chapterCount(b.nr), 0);
+      return `<button type="button" class="group" style="--c:${gcol(gi)}" data-act="zoom-group" data-g="${gi}"><b>${esc(g.name)}</b><small>${bs.length} ${bs.length === 1 ? "Buch" : "Bücher"} · ${ch} Kapitel</small></button>`;
+    }).join("")}</div>
+  </section>`;
+}
+function renderBibleGroup() {
+  const gi = S.bible.g; const bs = BOOKS.filter(b => b.g === gi);
+  const maxW = Math.max(...bs.map(b => bookWeight(b.nr) / Math.max(1, META.verses[b.nr].reduce((a, n) => a + n, 0))));
+  return `<section class="fade">
+    <h1>${esc(GROUPS[gi].name)}</h1>
+    <p class="lead">${bs.length} ${bs.length === 1 ? "Buch" : "Bücher"}. Der Balken zeigt, wie dicht ein Buch mit dem Rest der Bibel vernetzt ist.</p>
+    <div class="books" style="margin-top:14px">${bs.map(b => {
+      const dens = bookWeight(b.nr) / Math.max(1, META.verses[b.nr].reduce((a, n) => a + n, 0));
+      const top = META.strong[b.nr].slice(0, 3).map(s => BOOKS[s[0] - 1].abbr).join(", ");
+      return `<button type="button" class="bookrow" style="--c:${gcol(gi)}" data-act="zoom-book" data-b="${b.nr}"><b>${esc(b.name)}</b><span class="bar" aria-hidden="true"><i style="width:${Math.round(100 * dens / maxW)}%"></i></span><small>${chapterCount(b.nr)} Kapitel · eng verbunden mit ${esc(top)}</small></button>`;
+    }).join("")}</div>
+  </section>`;
+}
+function renderBibleBook() {
+  const b = S.bible.b, bk = BOOKS[b - 1];
+  const heat = META.heat[b], vs = META.verses[b];
+  const dens = heat.map((n, i) => n / Math.max(1, vs[i]));
+  const mx = Math.max(...dens, 0.0001);
+  const strong = META.strong[b]; const smax = Math.max(...strong.map(s => s[1]), 1);
+  const noteCh = new Set([...Object.keys(DATA.notes), ...Object.keys(DATA.vtags)].filter(k => k.startsWith(b + ".")).map(k => +k.split(".")[1]));
+  const stCh = (STUDYIDX[b] && STUDYIDX[b].chapters) || [];
+  const hl = S.bible.hlCh;
+  return `<section class="fade">
+    <h1>${esc(bk.name)}</h1>
+    <p class="lead">${vs.length} Kapitel. Je kräftiger ein Kapitel gefärbt ist, desto mehr Querverweise gehen von ihm aus${noteCh.size ? "; ein Punkt markiert deine Notizen" : ""}.</p>
+    <div class="section-title"><h2>Kapitel</h2></div>
+    <div class="chgrid">${vs.map((n, i) => `<button type="button" class="ch${hl && i + 1 >= hl[0] && i + 1 <= hl[1] ? " hl" : ""}" style="--h:${(0.08 + 0.92 * dens[i] / mx).toFixed(2)}" data-act="zoom-chapter" data-b="${b}" data-c="${i + 1}" aria-label="Kapitel ${i + 1}">${i + 1}${noteCh.has(i + 1) ? '<span class="dot" aria-hidden="true"></span>' : ""}</button>`).join("")}</div>
+    ${stCh.length ? `<div class="section-title"><h2>Hintergrund</h2><span class="hint">Zeit, Orte, Alltag</span></div><div class="row">${stCh.map(c => `<button type="button" class="btn small quiet" data-act="study-open" data-b="${b}" data-c="${c}">Kapitel ${c}</button>`).join("")}</div>` : ""}
+    <div class="section-title"><h2>Am stärksten verbunden mit</h2></div>
+    <div class="strong">${strong.map(s => `<button type="button" data-act="zoom-book" data-b="${s[0]}"><span><b>${esc(BOOKS[s[0] - 1].name)}</b></span><span class="bar" style="--c:${gcol(BOOKS[s[0] - 1].g)}"><i style="width:${Math.round(100 * s[1] / smax)}%"></i></span></button>`).join("")}</div>
+  </section>`;
+}
+function renderBibleChapter() {
+  const { b, c } = S.bible;
+  return `<section class="fade">
+    ${backbar()}
+    <div class="chhead">
+      <button class="iconbtn" type="button" data-act="ch-step" data-d="-1" aria-label="Vorheriges Kapitel" ${b === 1 && c === 1 ? "disabled" : ""}>‹</button>
+      <h1 style="text-align:center">${esc(chapName(b, c))}</h1>
+      <button class="iconbtn" type="button" data-act="ch-step" data-d="1" aria-label="Nächstes Kapitel" ${b === 66 && c === chapterCount(66) ? "disabled" : ""}>›</button>
+    </div>
+    <div id="pattern" class="pattern" aria-label="Querverweise je Vers"></div>
+    <p class="hint" style="margin:2px 0 0">Muster des Kapitels: Jeder Balken ist ein Vers, seine Höhe zeigt die Zahl der Verbindungen. Tippe auf einen Vers für die Verbindungs-Karte.</p>
+    <div>${neuLink(b, c, S.bible.hl ? S.bible.hl[0] : 0)}</div>
+    ${hasStudy(b, c) ? `<button type="button" class="studycard" data-act="study-open" data-b="${b}" data-c="${c}">${STUDYIDX[b].thumbs && STUDYIDX[b].thumbs[c] ? `<img src="${esc(STUDYIDX[b].thumbs[c])}" alt="" loading="lazy">` : ""}<span><b>Hintergrund zu ${esc(chapName(b, c))}</b><small>Zeit, Orte und Alltag, mit Karte. Ohne Auslegung.</small></span><span class="go" aria-hidden="true">›</span></button>` : ""}
+    <div id="reader" class="reader${POETRY.has(b) ? " poetry" : ""}">Text wird geladen …</div>
+  </section>`;
+}
+async function fillChapter() {
+  const { b, c, hl } = S.bible;
+  const reader = $("#reader"), pat = $("#pattern"); if (!reader) return;
+  try {
+    const d = await getText(b); const ch = d.t[c - 1] || [], n = d.n[c - 1] || [];
+    const mx = Math.max(...n, 1);
+    pat.innerHTML = n.map((x, i) => `<button type="button" data-act="verse" data-v="${i + 1}" style="height:${Math.max(6, Math.round(100 * x / mx))}%" aria-label="Vers ${i + 1}: ${x} Verbindungen" title="Vers ${i + 1}: ${x}"></button>`).join("");
+    reader.innerHTML = ch.map((t, i) => {
+      const v = i + 1; const isHl = hl && v >= hl[0] && v <= hl[1];
+      const note = DATA.notes[`${b}.${c}.${v}`] || DATA.vtags[`${b}.${c}.${v}`];
+      return `<span class="v${isHl ? " hl" : ""}${note ? " note" : ""}" role="button" tabindex="0" data-act="verse" data-v="${v}" id="v${v}"><sup>${v}</sup>${esc(t)}</span>`;
+    }).join(" ");
+    if (hl) { const el = document.getElementById("v" + hl[0]); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  } catch (e) { reader.textContent = "Das Kapitel konnte nicht geladen werden. Bitte prüfe die Verbindung und lade neu."; }
+}
+function renderBibel() {
+  if (!META) return `<p>Die Bibel wird geladen …</p>`;
+  const L = S.bible.level;
+  const inner = L === "all" ? renderBibleAll() : L === "group" ? renderBibleGroup() : L === "book" ? renderBibleBook() : renderBibleChapter();
+  return crumbs() + inner;
+}
+
+/* ---------- Vers-Panel mit Verbindungs-Karte ---------- */
+async function openPanel(ref, keepThread, restore) {
+  const [b, c, v] = ref;
+  let P;
+  if (restore) { P = S.panel = { thread: restore.thread.map(r => r.slice()), ref, sel: restore.sel || 0, all: !!restore.all, items: [] }; }
+  else {
+    pushHist();
+    if (!S.panel || !keepThread) S.panel = { thread: [] };
+    P = S.panel;
+    const k = refKey(ref);
+    const idx = P.thread.findIndex(r => refKey(r) === k);
+    if (idx >= 0) P.thread = P.thread.slice(0, idx + 1); else P.thread.push(ref);
+    P.ref = ref; P.sel = 0; P.items = []; P.all = false;
+  }
+  drawPanel(true);
+  try {
+    const xr = await getXref(b);
+    P.items = (xr[`${c}.${v}`] || []).map(a => ({ b: a[0], c: a[1], v: a[2], e: a[3], votes: a[4] })).sort((x, y) => y.votes - x.votes);
+  } catch (e) { P.items = []; P.err = true; }
+  if (S.panel !== P) return;
+  if (P.sel >= P.items.length) P.sel = 0;
+  if (!P.all && P.sel >= coreCount(P.items)) P.all = true;
+  drawPanel();
+}
+function mapSVG(P) {
+  const W = 440, H = 350, cx = 220, cy = 175, rx = 160, ry = 130;
+  const items = P.items.slice(0, P.all ? P.items.length : coreCount(P.items)), n = items.length;
+  const maxV = Math.max(1, ...items.map(i => i.votes));
+  let lines = "", nodes = "";
+  items.forEach((it, i) => {
+    const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+    const x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+    const col = gcol(BOOKS[it.b - 1].g);
+    const sw = (1 + 4.5 * Math.sqrt(it.votes / maxV)).toFixed(1);
+    lines += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:${col};stroke-width:${sw};stroke-opacity:.5"/>`;
+    const label = refLabel([it.b, it.c, it.v, it.e]);
+    const pw = Math.max(62, label.length * 8.3 + 20);
+    const sel = i === P.sel;
+    nodes += `<g class="node" data-act="node" data-i="${i}" role="button" tabindex="0" aria-label="${esc(label)}"><rect x="${(x - pw / 2).toFixed(1)}" y="${(y - 16).toFixed(1)}" width="${pw.toFixed(1)}" height="32" rx="16" style="fill:${sel ? "var(--accent-soft)" : "var(--surface)"};stroke:${sel ? "var(--accent)" : col};stroke-width:${sel ? 3 : 1.6}"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${esc(label)}</text></g>`;
+  });
+  const cl = refLabel(P.ref); const cw = Math.max(78, cl.length * 8.4 + 26);
+  const center = `<g><rect x="${cx - cw / 2}" y="${cy - 19}" width="${cw}" height="38" rx="19" style="fill:var(--accent);stroke:none"/><text x="${cx}" y="${cy + 5.5}" text-anchor="middle" style="fill:var(--bg);font-size:14.5px">${esc(cl)}</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verbindungs-Karte für ${esc(cl)}">${lines}${center}${nodes}</svg>`;
+}
+function drawPanel(loading) {
+  const P = S.panel; if (!P) { $("#layer").innerHTML = ""; return; }
+  const prevSheet = $("#layer .sheet"); const keepTop = prevSheet ? prevSheet.scrollTop : 0;
+  const [b, c, v] = P.ref; const key = `${b}.${c}.${v}`;
+  const note = DATA.notes[key]?.text || "";
+  const it = P.items[P.sel];
+  const thread = P.thread.length > 1 ? `<div class="thread"><span class="muted">Dein Faden:</span>${P.thread.map((r, i) => `<button type="button" data-act="thread" data-i="${i}" class="${i === P.thread.length - 1 ? "cur" : ""}">${refLabel(r)}</button>`).join('<span class="muted">→</span>')}</div>` : "";
+  const core = coreCount(P.items), more = P.items.length - core;
+  let mapPart;
+  if (loading) mapPart = `<p class="hint">Verbindungen werden geladen …</p>`;
+  else if (!P.items.length) mapPart = `<div class="empty">${P.err ? "Die Verbindungen konnten nicht geladen werden." : "Zu diesem Vers gibt es in den freien Daten keine Querverweise."}</div>`;
+  else mapPart = `<p class="hint" style="margin:0">${P.all ? `Alle ${P.items.length} Verbindungen` : `Die ${core} klarsten Verbindungen`}, nach Stimmen der Leser von OpenBible.info. Tippe eine an.</p>
+    <div class="mapwrap">${mapSVG(P)}</div>
+    ${more > 0 ? `<button type="button" class="linkbtn" data-act="map-all">${P.all ? `Nur die ${core} klarsten zeigen` : `Alle ${P.items.length} Verbindungen zeigen`}</button>` : ""}
+    <div class="card stack" style="gap:8px">
+      <div class="row" style="gap:8px"><b>${refLabel([it.b, it.c, it.v, it.e])}</b><span class="src">${it.votes} Stimmen</span></div>
+      <div class="why" id="why"><b>Was verbindet sie?</b> wird ermittelt …</div>
+      <div class="ptext" id="ltext">Text wird geladen …</div>
+      <div class="row"><button class="btn small" type="button" data-act="node-go">Von hier weiter</button><button class="btn small quiet" type="button" data-act="node-read">Im Zusammenhang lesen</button></div>
+    </div>`;
+  $("#layer").innerHTML = `<div class="scrim" data-act="panel-scrim"><div class="sheet fade" role="dialog" aria-modal="true" aria-label="Vers ${esc(refLabel(P.ref))}">
+    <div class="sheethead"><h2>${esc(refLabel(P.ref))}</h2><button class="iconbtn" type="button" data-act="panel-close">Schließen</button></div>
+    ${backLink(true)}
+    <div class="stack">
+      <div class="ptext" id="ctext">Text wird geladen …</div>
+      <div style="margin-top:-6px">${neuLink(b, c, v)}</div>
+      ${thread}
+      <h3>Verbindungs-Karte</h3>
+      ${mapPart}
+      <div><label class="label" for="vnote">Meine Notiz zu ${esc(refLabel(P.ref))}</label>
+      <textarea id="vnote" class="field" data-note="${key}" placeholder="Was fällt dir auf? Was berührt dich?">${esc(note)}</textarea>
+      <p class="hint">Wird automatisch gespeichert, nur in diesem Browser.</p></div>
+      <div id="tagbox">${tagBoxHTML(key)}</div>
+    </div>
+  </div></div>`;
+  const sh = $("#layer .sheet"); if (sh && keepTop && prevSheet) { sh.classList.remove("fade"); sh.scrollTop = keepTop; }
+  if (it) { const w = $("#why"); if (w) w.innerHTML = `<b>Was verbindet sie?</b> wird ermittelt …`; }
+  fillPanelTexts();
+}
+function closePanel() {
+  const P = S.panel; S.panel = null; $("#layer").innerHTML = "";
+  if (P && S.view === "bibel" && S.bible.level === "chapter") {
+    document.querySelectorAll("#reader .v").forEach(el => { const k = `${S.bible.b}.${S.bible.c}.${el.dataset.v}`; el.classList.toggle("note", !!(DATA.notes[k] || DATA.vtags[k])); });
+  }
+}
+
+/* ---------- Ansicht: Meine Spuren ---------- */
+function renderSpuren() {
+  const wege = DATA.wege.slice().reverse();
+  const notes = Object.entries(DATA.notes).filter(([k, v]) => v && v.text).sort((a, b) => b[1].date - a[1].date);
+  const tags = allTags();
+  const searching = !!(S.sq.trim() || S.sfTag || S.sfBook);
+  const safe = store.get("safe", null);
+  return `<section class="stack fade">
+    <div><h1>Meine Spuren</h1><p class="lead">Deine Notizen, Schlagwörter und Wege. Alles bleibt in diesem Browser auf diesem Gerät.</p></div>
+    ${store.ok ? "" : `<div class="crisis" style="border-color:var(--line);background:var(--surface)"><b>Dieser Browser erlaubt kein Speichern.</b><p class="hint" style="margin:4px 0 0">Deine Eingaben gehen beim Schließen verloren. Sichere sie unten als Datei.</p></div>`}
+    ${WEBAPP && !hasContent() ? `<div class="safe"><b>Notizen aus der Testversion in Claude übernehmen</b><ol style="margin:6px 0 8px;padding-left:20px"><li>Die alte Version in Claude öffnen, „Meine Spuren“ → „Als Datei sichern“.</li><li>Hier unten „Aus Datei wiederherstellen“ tippen und die Datei wählen.</li></ol><span class="hint">Danach siehst du hier alle Notizen, Schlagwörter und Wege.</span></div>` : ""}
+    ${hasContent() && !store.get("lastBackup", 0) ? `<div class="safe row" style="justify-content:space-between"><span><b>Noch keine Sicherung.</b> Deine Notizen liegen nur in diesem Browser.</span><button class="btn small" type="button" data-act="backup-file">Jetzt sichern</button></div>` : ""}
+    ${searchCardHTML()}
+    <div id="sres">${searchResultsHTML()}</div>
+    <div id="spuren-rest" class="stack" ${searching ? "hidden" : ""}>
+    <div class="section-title" style="margin-top:6px"><h2>Meine Schlagwörter</h2>${tags.length ? `<button type="button" class="linkbtn" data-act="tags-admin">Umbenennen · Zusammenführen</button>` : ""}</div>
+    ${tags.length ? `<div class="tagrow">${tags.map(t => `<button type="button" class="tagf" data-act="tag-filter" data-tag="${esc(t.name)}" aria-pressed="false">${esc(t.name)}<span class="n">${t.count}</span></button>`).join("")}</div><p class="hint" style="margin:0">Tippe ein Schlagwort an: Du siehst alle Verse dazu in biblischer Reihenfolge.</p>`
+      : `<div class="empty">Noch keine Schlagwörter. Tippe beim Lesen auf einen Vers und vergib eines, auch ohne Notiz.</div>`}
+    <div class="section-title"><h2>Notizen zu Versen</h2><span class="hint">${notes.length}</span></div>
+    ${notes.length ? `<div class="stack" style="gap:8px">${notes.map(([k, v]) => `<button type="button" class="bookrow" data-act="open-verse" data-ref="${k}"><b>${refLabel(parseKey(k))}</b><span class="hint">${dateStr(v.date)}</span><small style="color:var(--ink)">${esc(v.text)}</small>${tagsOf(k).length ? `<small>${tagsOf(k).map(esc).join(" · ")}</small>` : ""}</button>`).join("")}</div>` : `<div class="empty">Noch keine Notizen. Tippe beim Lesen auf einen Vers.</div>`}
+    <div class="section-title"><h2>Deine Wege</h2><span class="hint">${wege.length}</span></div>
+    ${wege.length ? `<div class="stack" style="gap:10px">${wege.map(w => {
+      const th = themeById(w.themeId);
+      const word = w.mitnehmen.kind === "ref" ? refLabel(w.mitnehmen.ref) : "eigener Satz";
+      return `<details class="card spur"><summary><b>${esc(th ? th.title : w.themeId)}</b> <span class="meta">· ${dateStr(w.date)} · ${esc(word)}</span></summary>
+        <div class="stack" style="margin-top:10px;gap:8px">
+          ${w.input ? `<div><span class="label">Ausgangspunkt</span>${esc(w.input)}</div>` : ""}
+          ${w.ankommen ? `<div><span class="label">Angekommen mit</span>${esc(w.ankommen)}</div>` : ""}
+          ${w.antwort ? `<div><span class="label">${esc(w.antwortArt || "Antwort")}</span>${esc(w.antwort)}</div>` : ""}
+          <div><span class="label">Wort zum Mitnehmen</span>${w.mitnehmen.kind === "ref" ? ptext(w.mitnehmen.ref) : esc(w.mitnehmen.text)}</div>
+          ${w.schritt ? `<div><span class="label">Kleiner Schritt</span>${esc(w.schritt)}</div>` : ""}
+        </div></details>`;
+    }).join("")}</div>` : `<div class="empty">Noch keine Wege. Starte unter „Weg“ mit dem, was dich gerade beschäftigt.</div>`}
+    <div class="section-title"><h2>Themen, die dir gefehlt haben</h2><span class="hint">${DATA.missing.length}</span></div>
+    ${DATA.missing.length ? `<div class="card"><ul style="margin:0;padding-left:20px">${DATA.missing.slice().reverse().map(m => `<li>${esc(m.text)} <span class="hint">· ${dateStr(m.date)}</span></li>`).join("")}</ul><p class="hint" style="margin:8px 0 0">Hilft beim Testen: Das hast du eingegeben, als kein Thema passte.</p></div>` : `<div class="empty">Bisher hat immer ein Thema gepasst.</div>`}
+    <div class="section-title"><h2>Sichern und wiederherstellen</h2></div>
+    <div class="card stack" style="gap:10px">
+      <p style="margin:0">Deine Einträge liegen nur in diesem Browser. Sichere sie als Datei, zum Beispiel nach jedem Lesetag. Mit der Datei holst du sie auf diesem oder einem anderen Gerät zurück.</p>
+      <p class="hint" style="margin:0" id="backup-state">${backupStateHTML()}</p>
+      <div class="row">
+        <button class="btn" type="button" data-act="backup-file">Als Datei sichern</button>
+        <label class="btn quiet" for="restore-file" role="button" tabindex="0">Aus Datei wiederherstellen</label>
+        <input type="file" id="restore-file" class="vh" accept=".json,application/json,text/plain">
+      </div>
+      <details><summary class="hint" style="cursor:pointer">Weitere Möglichkeiten</summary>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small quiet" type="button" data-act="copy-all">Als Text kopieren</button>
+          <button class="btn small quiet" type="button" data-act="import-open">Text einfügen</button>
+          ${safe ? `<button class="btn small quiet" type="button" data-act="safe-restore">Stand vom ${dateStr(safe.date)} zurückholen</button>` : ""}
+          <button class="btn small ghost" type="button" data-act="delete-ask" style="border-color:transparent">Alles löschen</button>
+        </div>
+        ${safe ? `<p class="hint" style="margin:8px 0 0">Automatische Rücksicherung: ${esc(safe.grund)}. Zurückholen ergänzt nur, es löscht nichts.</p>` : ""}
+      </details>
+    </div>
+    ${WEBAPP && "caches" in window ? `<div class="section-title"><h2>Auf diesem Gerät</h2></div>
+    <div class="card stack" style="gap:10px">
+      <p class="hint" style="margin:0" id="device-state">Wird geprüft …</p>
+      <div class="row"><button class="btn quiet" type="button" id="offline-btn" data-act="offline-save">Ganze Bibel offline speichern</button></div>
+      <p class="hint" style="margin:0">Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen. Dann startet die App wie jede andere.</p>
+    </div>` : ""}
+    </div>
+  </section>`;
+}
+
+/* ---------- Dialoge ---------- */
+function openOverlay(html) {
+  $("#layer").innerHTML = `<div class="scrim overlay" data-act="overlay-scrim"><div class="sheet fade" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+function closeOverlay() { $("#layer").innerHTML = ""; }
+function aboutHTML() {
+  return `<div class="sheethead"><h2>Über diese Testversion</h2><button class="iconbtn" type="button" data-act="overlay-close">Schließen</button></div>
+  <div class="stack">
+    <p style="margin:0">Die Bibel ist der Weg vom Alltag zu Gott. Diese App will den Übergang leicht machen: vom eigenen Gedanken über die Bibel zu Jesus, dem Weg zum Vater, und von dort zurück in den Alltag.</p>
+    <div><span class="label">Was du hier testen kannst</span><ul style="margin:0;padding-left:20px"><li>Weg in fünf Schritten mit 19 Lebensthemen in zwei Gruppen: „Was fühlst du?“ und „Worum geht es?“</li><li>Bibel mit Zoom: Überblick, Buchgruppe, Buch, Kapitel, Vers</li><li>Verbindungs-Karte zu jedem Vers, mit Faden zum Weiterlaufen</li><li>Notizen, eigene Schlagwörter und Suche</li></ul></div>
+    <div><span class="label">Grundsätze</span>Keine konfessionelle Prägung, keine Belehrung, kein Anspruch auf Deutungshoheit. Bei jeder Verbindung steht, woher sie stammt. Bei Stellen, die erst mit ihrem Hintergrund verständlich werden, gibt die App einen kurzen Hinweis zum Zusammenhang.</div>
+    <div><span class="label">Daten</span>Bibeltext: Elberfelder Bibel 1905, gemeinfrei. Querverweise: <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener">OpenBible.info</a>, Lizenz CC BY. „In heutigem Deutsch lesen“ öffnet die Neue evangelistische Übersetzung (NeÜ, © Karl-Heinz Vanheiden) bei ERF Bibleserver; der Text wird nicht in die App übernommen. Die Verszählung folgt der englischen Zählung; in einzelnen Psalmen sowie bei Joel und Maleachi weicht sie von deutschen Ausgaben ab.</div>
+    <div><span class="label">Datenschutz</span>Kein Konto, keine Werbung, kein Tracking. Deine Eingaben bleiben in diesem Browser auf diesem Gerät. Unter „Meine Spuren“ sicherst du sie als Datei und holst sie zurück. Schriften: Literata und Atkinson Hyperlegible (SIL Open Font License), direkt aus der App geladen.</div>
+    <div class="crisis" style="padding:12px"><b>Wenn es dir nicht gut geht:</b> TelefonSeelsorge, rund um die Uhr, kostenlos und anonym: 0800 111 0 111 · 0800 111 0 222 · 116 123. Bei akuter Gefahr: 112.</div>
+  </div>`;
+}
+
+/* ---------- Rendern ---------- */
+function render() {
+  document.querySelectorAll(".nav-in button").forEach(b => b.setAttribute("aria-current", b.dataset.view === S.view ? "page" : "false"));
+  const main = $("#main");
+  if (!THEMES.length) { main.innerHTML = `<p>Die App wird geladen …</p>`; return; }
+  if (S.view === "weg") main.innerHTML = S.done ? renderDone(S.done) : (S.flow && S.flowOpen ? renderFlow() : renderWegStart());
+  else if (S.view === "bibel") main.innerHTML = renderBibel();
+  else { main.innerHTML = renderSpuren(); if (WEBAPP) refreshDeviceState(); }
+  hydrate(main);
+  if (S.view === "bibel" && META && S.bible.level === "chapter") fillChapter();
+}
+function go(view) {
+  S.view = view;
+  if (location.hash !== "#" + view) { try { history.replaceState(null, "", "#" + view); } catch (e) { location.hash = view; } }
+  render(); window.scrollTo({ top: 0 });
+}
+
+/* ---------- Aktionen ---------- */
+function startFlow(id, input) {
+  S.flow = { themeId: id, step: 0, input: input || "", ankommen: input || "", antwortArt: "Gebet", antwort: "", schritt: "", ownWord: "", mitnehmen: null, started: Date.now() };
+  S.flowOpen = true; S.done = null; saveFlow(); render(); window.scrollTo({ top: 0 });
+}
+function bibleTo(level, o = {}) {
+  pushHist();
+  if (S.panel) { S.panel = null; $("#layer").innerHTML = ""; }
+  Object.assign(S.bible, { level, hl: null, hlCh: null, fromWeg: false }, o);
+  S.view = "bibel"; try { history.replaceState(null, "", "#bibel"); } catch (e) {}
+  render(); window.scrollTo({ top: 0 });
+}
+function zoomOut() {
+  const B = S.bible;
+  if (B.level === "chapter") bibleTo("book", { b: B.b });
+  else if (B.level === "book") bibleTo("group", { g: BOOKS[B.b - 1].g, b: null });
+  else if (B.level === "group") bibleTo("all");
+}
+const ACT = {
+  "nav": el => { if (el.dataset.view === "weg" && S.done) S.done = null; go(el.dataset.view); },
+  "theme-pick": el => startFlow(el.dataset.id, S.input),
+  "flow-resume": () => { S.flowOpen = true; render(); },
+  "step-go": el => { const i = +el.dataset.i; if (i <= S.flow.step + 1) { S.flow.step = i; saveFlow(); render(); window.scrollTo({ top: 0 }); } },
+  "step-next": () => { S.flow.step = Math.min(4, S.flow.step + 1); saveFlow(); render(); window.scrollTo({ top: 0 }); },
+  "step-prev": () => { S.flow.step = Math.max(0, S.flow.step - 1); saveFlow(); render(); window.scrollTo({ top: 0 }); },
+  "flow-cancel": () => { S.flowOpen = false; render(); window.scrollTo({ top: 0 }); },
+  "art": el => { S.flow.antwortArt = el.dataset.a; saveFlow(); render(); },
+  "flow-finish": () => {
+    const f = S.flow, th = themeById(f.themeId);
+    const sel = document.querySelector('input[name="mit"]:checked');
+    let mit = { kind: "ref", ref: th.m };
+    if (sel && sel.value === "own" && (f.ownWord || "").trim()) mit = { kind: "own", text: f.ownWord.trim() };
+    else if (sel && sel.value !== "own") mit = { kind: "ref", ref: parseKey(sel.value) };
+    const w = { id: Date.now(), date: Date.now(), themeId: f.themeId, input: f.input, ankommen: f.ankommen, antwortArt: f.antwortArt, antwort: f.antwort, mitnehmen: mit, schritt: f.schritt };
+    DATA.wege.push(w); saveData(); S.flow = null; S.flowOpen = false; saveFlow(); S.done = w; S.matches = null; S.input = ""; S.crisis = false;
+    render(); window.scrollTo({ top: 0 });
+  },
+  "restart": () => { S.done = null; S.matches = null; S.input = ""; S.crisis = false; render(); window.scrollTo({ top: 0 }); setTimeout(() => $("#ask")?.focus(), 50); },
+  "copy-word": async () => {
+    const w = S.done; let txt = w.mitnehmen.kind === "own" ? w.mitnehmen.text : "";
+    if (w.mitnehmen.kind === "ref") { const vs = await versesOf(w.mitnehmen.ref); txt = vs.map(x => x.t).join(" ") + " (" + refLabel(w.mitnehmen.ref) + ", Elberfelder 1905)"; }
+    copyText(txt, "Wort kopiert.");
+  },
+  "read-context": el => {
+    const r = parseKey(el.dataset.ref);
+    const fromWeg = S.view === "weg" && !!S.flow;
+    if (S.view === "weg") HIST = [];
+    bibleTo("chapter", { b: r[0], c: r[1], hl: r[2] ? [r[2], r[3] || r[2]] : null, fromWeg });
+  },
+  "open-verse": el => {
+    const r = parseKey(el.dataset.ref);
+    const fromWeg = S.view === "weg" && !!S.flow;
+    if (S.view === "weg") HIST = [];
+    bibleTo("chapter", { b: r[0], c: r[1], hl: [r[2], r[2]], fromWeg });
+    openPanel([r[0], r[1], r[2]]);
+  },
+  "back-weg": () => { S.flowOpen = true; go("weg"); },
+  "zoom-all": () => bibleTo("all"),
+  "zoom-group": el => bibleTo("group", { g: +el.dataset.g }),
+  "zoom-book": el => bibleTo("book", { b: +el.dataset.b }),
+  "zoom-chapter": el => bibleTo("chapter", { b: +el.dataset.b, c: +el.dataset.c }),
+  "zoom-out": () => zoomOut(),
+  "epoch": el => { const e = EPOCHS[+el.dataset.i]; bibleTo("book", { b: e.b, hlCh: e.from ? [e.from, e.to] : null }); },
+  "ch-step": el => {
+    let { b, c } = S.bible; const d = +el.dataset.d; c += d;
+    if (c < 1) { b -= 1; c = chapterCount(b); } else if (c > chapterCount(b)) { b += 1; c = 1; }
+    if (b < 1 || b > 66) return; bibleTo("chapter", { b, c });
+  },
+  "verse": el => { const v = +el.dataset.v; openPanel([S.bible.b, S.bible.c, v]); },
+  "panel-close": () => closePanel(),
+  "panel-scrim": (el, e) => { if (e.target === el) closePanel(); },
+  "node": el => { S.panel.sel = +el.dataset.i; drawPanel(); },
+  "node-go": () => { const it = S.panel.items[S.panel.sel]; openPanel([it.b, it.c, it.v], true); },
+  "node-read": () => { const it = S.panel.items[S.panel.sel]; bibleTo("chapter", { b: it.b, c: it.c, hl: [it.v, it.e || it.v], fromWeg: S.bible.fromWeg }); },
+  "map-all": () => { const P = S.panel; P.all = !P.all; if (!P.all && P.sel >= coreCount(P.items)) P.sel = 0; drawPanel(); },
+  "back": () => goBack(),
+  "thread": el => { const r = S.panel.thread[+el.dataset.i]; openPanel(r, true); },
+  "about-open": () => openOverlay(aboutHTML()),
+  "overlay-close": () => closeOverlay(),
+  "overlay-scrim": (el, e) => { if (e.target === el) closeOverlay(); },
+  "copy-all": () => { copyText(JSON.stringify(backupObj(), null, 1), "Alles kopiert. Füge es zur Sicherung in eine Notiz ein."); },
+  "backup-file": () => saveBackupFile(),
+  "offline-save": () => saveOffline(),
+  "study-open": el => openStudy(+el.dataset.b, +el.dataset.c),
+  "study-ref": el => { const r = parseKey(el.dataset.ref); closeOverlay(); bibleTo("chapter", { b: r[0], c: r[1], hl: [r[2], r[3] || r[2]] }); },
+  "restore-do": () => { if (!PENDING) return; applyMerge(PENDING); PENDING = null; closeOverlay(); render(); toast("Sicherung wiederhergestellt."); },
+  "safe-restore": () => { const sf = store.get("safe", null); if (sf) restorePreview(parseBackup(JSON.stringify(sf.data))); },
+  "tag-add": el => { const i = $("#tagin"); if (i && addTag(el.dataset.k, i.value)) { redrawTagBox(el.dataset.k, true); markVerse(el.dataset.k); } else if (i) { i.value = ""; fillTagSug(); } },
+  "tag-pick": el => { addTag(el.dataset.k, el.dataset.tag); redrawTagBox(el.dataset.k, true); markVerse(el.dataset.k); },
+  "tag-remove": el => { removeTag(el.dataset.k, el.dataset.tag); redrawTagBox(el.dataset.k); markVerse(el.dataset.k); },
+  "tag-filter": el => { const t = el.dataset.tag; S.sfTag = tagKey(S.sfTag) === tagKey(t) && S.view === "spuren" ? "" : t; S.sq = ""; S.sfBook = ""; if (S.view !== "spuren") go("spuren"); else { render(); window.scrollTo({ top: 0 }); } },
+  "search-clear": () => { S.sq = ""; S.sfTag = ""; S.sfBook = ""; render(); },
+  "tags-admin": () => { S.tagEdit = null; openOverlay(tagAdminHTML()); },
+  "tag-edit": el => { S.tagEdit = el.dataset.tag; openOverlay(tagAdminHTML()); setTimeout(() => { const i = $("#tagnew"); if (i) { i.focus(); i.select(); } }, 30); },
+  "tag-edit-cancel": () => { S.tagEdit = null; openOverlay(tagAdminHTML()); },
+  "tag-save": () => {
+    const old = S.tagEdit, nv = tagNorm($("#tagnew").value); if (!old) return;
+    if (!nv) { openOverlay(tagAdminHTML("Bitte einen Namen eingeben.")); return; }
+    const other = allTags().find(t => tagKey(t.name) === tagKey(nv) && tagKey(nv) !== tagKey(old));
+    if (other) { S.tagMerge = { from: old, to: other.name }; openOverlay(tagAdminHTML(`„${esc(other.name)}“ gibt es schon. „${esc(old)}“ damit zusammenführen?<div class="row" style="margin-top:8px"><button class="btn small" type="button" data-act="tag-merge-do">Zusammenführen</button><button class="btn small quiet" type="button" data-act="tag-edit-cancel">Abbrechen</button></div>`)); return; }
+    snapshot("Stand vor dem Umbenennen von „" + old + "“"); const fin = renameTag(old, nv); S.tagEdit = null; openOverlay(tagAdminHTML(`Umbenannt in „${esc(fin)}“.`)); if (S.view === "spuren") refreshSpurenBehind();
+  },
+  "tag-merge-do": () => { const m = S.tagMerge; if (!m) return; snapshot("Stand vor dem Zusammenführen von „" + m.from + "“"); renameTag(m.from, m.to); S.tagMerge = null; S.tagEdit = null; openOverlay(tagAdminHTML(`„${esc(m.from)}“ ist jetzt Teil von „${esc(m.to)}“.`)); refreshSpurenBehind(); },
+  "tag-del-ask": () => { const t = S.tagEdit; openOverlay(tagAdminHTML(`„${esc(t)}“ von allen Versen entfernen? Deine Notizen bleiben.<div class="row" style="margin-top:8px"><button class="btn small" type="button" data-act="tag-del-do" style="background:var(--warn);border-color:var(--warn)">Entfernen</button><button class="btn small quiet" type="button" data-act="tag-edit-cancel">Abbrechen</button></div>`)); },
+  "tag-del-do": () => { const t = S.tagEdit; snapshot("Stand vor dem Entfernen von „" + t + "“"); deleteTagAll(t); S.tagEdit = null; openOverlay(tagAdminHTML(`„${esc(t)}“ wurde entfernt.`)); refreshSpurenBehind(); },
+  "import-open": () => openOverlay(`<div class="sheethead"><h2>Sicherung einfügen</h2><button class="iconbtn" type="button" data-act="overlay-close">Schließen</button></div>
+    <div class="stack"><p style="margin:0">Füge hier den kopierten Text einer Sicherung ein. Vorhandene Einträge bleiben erhalten; du siehst vorher, was dazukommt.</p>
+    <textarea id="imp" class="field" style="min-height:160px" aria-label="Sicherung"></textarea><div class="row"><button class="btn" type="button" data-act="import-do">Einfügen</button></div><p id="imp-msg" class="hint"></p></div>`),
+  "import-do": () => {
+    let d; try { d = parseBackup($("#imp").value); } catch (e) { $("#imp-msg").textContent = "Das sieht nicht nach einer Sicherung aus. Bitte den ganzen kopierten Text einfügen."; return; }
+    restorePreview(d);
+  },
+  "delete-ask": () => openOverlay(`<div class="sheethead"><h2>Alles löschen?</h2><button class="iconbtn" type="button" data-act="overlay-close">Abbrechen</button></div>
+    <div class="stack"><p style="margin:0">Alle Wege, Antworten, Notizen und Schlagwörter in diesem Browser werden gelöscht. Sichere sie vorher als Datei, wenn du sie behalten willst.</p>
+    <div class="row"><button class="btn" type="button" data-act="delete-do" style="background:var(--warn);border-color:var(--warn)">Ja, alles löschen</button><button class="btn quiet" type="button" data-act="overlay-close">Abbrechen</button></div></div>`),
+  "delete-do": () => { snapshot("Stand vor dem Löschen"); DATA = { wege: [], notes: {}, missing: [], vtags: {} }; saveData(); closeOverlay(); render(); toast("Alles gelöscht. Der alte Stand lässt sich unter „Weitere Möglichkeiten“ zurückholen."); }
+};
+function markVerse(k) {
+  const [b, c, v] = parseKey(k);
+  if (S.view === "bibel" && S.bible.level === "chapter" && S.bible.b === b && S.bible.c === c) { const el = document.getElementById("v" + v); if (el) el.classList.toggle("note", !!(DATA.notes[k] || DATA.vtags[k])); }
+}
+function refreshSpurenBehind() {
+  if (S.view !== "spuren") return;
+  const layer = $("#layer").innerHTML; const main = $("#main"); main.innerHTML = renderSpuren(); hydrate(main); $("#layer").innerHTML = layer; if (WEBAPP) refreshDeviceState();
+}
+async function copyText(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); toast(okMsg); }
+  catch (e) {
+    openOverlay(`<div class="sheethead"><h2>Bitte selbst kopieren</h2><button class="iconbtn" type="button" data-act="overlay-close">Schließen</button></div>
+      <div class="stack"><p style="margin:0">Dein Browser erlaubt das automatische Kopieren nicht. Markiere den Text und kopiere ihn.</p><textarea class="field" style="min-height:200px" readonly id="cp"></textarea></div>`);
+    const ta = $("#cp"); ta.value = txt; ta.focus(); ta.select();
+  }
+}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  if (el.tagName === "A") return;
+  fn(el, e);
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Escape") { if ($("#layer").innerHTML) { S.panel ? closePanel() : closeOverlay(); } else if (S.view === "bibel") zoomOut(); }
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "askform") return;
+  e.preventDefault();
+  const v = $("#ask").value.trim(); S.input = v;
+  if (!v) { S.matches = null; S.crisis = false; render(); return; }
+  const r = matchThemes(v); S.crisis = r.crisis; S.matches = r.list;
+  if (!r.list.length && !r.crisis) { DATA.missing.push({ text: v, date: Date.now() }); saveData(); }
+  if (r.list.length === 1 && !r.crisis) { startFlow(r.list[0].id, v); return; }
+  render();
+});
+let noteTimer = null;
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.field && S.flow) { S.flow[t.dataset.field] = t.value; saveFlow(); if (t.dataset.field === "ownWord") { const r = document.querySelector('input[name="mit"][value="own"]'); if (r) r.checked = true; } }
+  if (t.dataset.note) {
+    const k = t.dataset.note; clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { if (t.value.trim()) DATA.notes[k] = { text: t.value, date: Date.now() }; else delete DATA.notes[k]; saveData(); markVerse(k); }, 350);
+  }
+  if (t.id === "tagin") fillTagSug();
+  if (t.id === "sq") { S.sq = t.value; refreshSearch(); }
+});
+document.addEventListener("focusin", e => { if (e.target.id === "tagin") fillTagSug(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.id === "tagin") { e.preventDefault(); const k = e.target.dataset.tagin; if (addTag(k, e.target.value)) { redrawTagBox(k, true); markVerse(k); } else { e.target.value = ""; fillTagSug(); } }
+  if (e.key === "Enter" && e.target.id === "tagnew") { e.preventDefault(); ACT["tag-save"](); }
+  if (e.key === "Enter" && e.target.id === "sq") { e.preventDefault(); e.target.blur(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches('label[for="restore-file"]')) { e.preventDefault(); $("#restore-file").click(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "sf-tag") { S.sfTag = e.target.value; refreshSearch(); }
+  if (e.target.id === "sf-book") { S.sfBook = e.target.value; refreshSearch(); }
+  if (e.target.id === "restore-file" && e.target.files && e.target.files[0]) {
+    const f = e.target.files[0]; const r = new FileReader();
+    r.onload = () => { try { restorePreview(parseBackup(String(r.result))); } catch (err) { toast("Diese Datei ist keine Sicherung dieser App."); } e.target.value = ""; };
+    r.onerror = () => toast("Die Datei konnte nicht gelesen werden.");
+    r.readAsText(f);
+  }
+  if (e.target.name === "mit" && S.flow) { const v = e.target.value; S.flow.mitnehmen = v === "own" ? { kind: "own" } : { kind: "ref", ref: parseKey(v) }; saveFlow(); }
+});
+/* Zwei Finger zusammenziehen: eine Ebene herauszoomen */
+let pinch = null;
+document.addEventListener("touchstart", e => { if (S.view === "bibel" && e.touches.length === 2 && !S.panel) { const [a, b] = e.touches; pinch = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); } }, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (pinch && e.touches.length === 2) { const [a, b] = e.touches; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (d / pinch < 0.6) { pinch = null; zoomOut(); } }
+}, { passive: true });
+document.addEventListener("touchend", () => { pinch = null; }, { passive: true });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["weg", "bibel", "spuren"].includes(h) && h !== S.view) { S.view = h; render(); } });
+
+/* ---------- Start ---------- */
+(async function init() {
+  const h = location.hash.slice(1); if (["weg", "bibel", "spuren"].includes(h)) S.view = h;
+  render();
+  try {
+    const [m, t] = await Promise.all([fetch("data/meta.json").then(r => r.json()), fetch("data/themes.json").then(r => r.json())]);
+    META = m; THEMES = t;
+    try { STUDYIDX = await fetch("data/study/index.json").then(r => r.ok ? r.json() : {}); } catch (e) { STUDYIDX = {}; }
+  } catch (e) {
+    $("#main").innerHTML = `<div class="card"><b>Die App konnte nicht geladen werden.</b><p class="hint">Bitte prüfe die Internetverbindung und lade die Seite neu.</p></div>`;
+    return;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

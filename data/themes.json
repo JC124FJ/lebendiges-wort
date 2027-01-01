@@ -1,0 +1,2412 @@
+[
+{
+"id": "traurig",
+"title": "Traurig",
+"sub": "Trauer, Verlust, Kummer",
+"kw": [
+"traurig",
+"trauer",
+"trauere",
+"trauern",
+"weine",
+"weinen",
+"tränen",
+"verlust",
+"verloren",
+"gestorben",
+"tod",
+"tot ",
+"vermiss",
+"kummer",
+"niedergeschlagen",
+"bedrückt",
+"deprimiert",
+"schwermut",
+"betrübt",
+"herzschmerz",
+"abschied",
+"down"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Klage",
+"ref": [
+19,
+13,
+1,
+6
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+42,
+1,
+5
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+40,
+5,
+4,
+4
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+47,
+1,
+3,
+4
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+66,
+21,
+3,
+4
+]
+}
+],
+"j": [
+{
+"title": "Jesus weint am Grab seines Freundes",
+"ref": [
+43,
+11,
+32,
+36
+]
+},
+{
+"title": "Eure Traurigkeit wird zur Freude",
+"ref": [
+43,
+16,
+22,
+22
+]
+}
+],
+"q": "Jesus weint mit, bevor er etwas erklärt oder verändert. Was löst das in dir aus?",
+"m": [
+40,
+5,
+4,
+4
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+40,
+5,
+4,
+4
+]
+},
+{
+"type": "Jesus",
+"ref": [
+43,
+16,
+22,
+22
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+66,
+21,
+4,
+4
+]
+}
+]
+},
+{
+"id": "angst",
+"title": "Angst & Sorgen",
+"sub": "Furcht, Unruhe, Zukunft",
+"kw": [
+"angst",
+"ängst",
+"sorge",
+"sorgen",
+"furcht",
+"fürcht",
+"unruh",
+"panik",
+"nervös",
+"beunruhig",
+"befürcht",
+"grübel",
+"schlaflos",
+"kann nicht schlafen",
+"zukunft",
+"prüfung",
+"examen",
+"klausur"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Gebet",
+"ref": [
+19,
+56,
+3,
+4
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+23,
+1,
+4
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+23,
+41,
+10,
+10
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+50,
+4,
+6,
+7
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+60,
+5,
+7,
+7
+]
+},
+{
+"type": "Frage",
+"ref": [
+42,
+12,
+25,
+25
+]
+}
+],
+"j": [
+{
+"title": "Jesus im Sturm",
+"ref": [
+41,
+4,
+35,
+41
+]
+},
+{
+"title": "Jesus über das Sorgen",
+"ref": [
+40,
+6,
+31,
+34
+]
+}
+],
+"q": "Jesus ist mit im Boot, auch wenn es stürmt. Was wäre dein Sturm, den du ihm zeigen möchtest?",
+"m": [
+60,
+5,
+7,
+7
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+60,
+5,
+7,
+7
+]
+},
+{
+"type": "Jesus",
+"ref": [
+40,
+6,
+34,
+34
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+56,
+3,
+3
+]
+}
+]
+},
+{
+"id": "einsam",
+"title": "Einsam",
+"sub": "Allein, verlassen, unverstanden",
+"kw": [
+"einsam",
+"allein",
+"verlassen",
+"niemand",
+"keiner versteht",
+"isoliert",
+"unverstanden",
+"ausgeschlossen",
+"keine freunde",
+"vergessen"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Klage",
+"ref": [
+19,
+25,
+16,
+18
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+11,
+19,
+9,
+10
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+19,
+68,
+5,
+6
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+5,
+31,
+8,
+8
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+58,
+13,
+5,
+6
+]
+}
+],
+"j": [
+{
+"title": "Jesus lässt die Seinen nicht allein",
+"ref": [
+43,
+14,
+16,
+18
+]
+},
+{
+"title": "Ich bin bei euch alle Tage",
+"ref": [
+40,
+28,
+20,
+20
+]
+}
+],
+"q": "Jesus verspricht, seine Leute nicht allein zu lassen. Wo wünschst du dir seine Nähe gerade am meisten?",
+"m": [
+40,
+28,
+20,
+20
+],
+"w": [
+{
+"type": "Jesus",
+"ref": [
+40,
+28,
+20,
+20
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+5,
+31,
+8,
+8
+]
+},
+{
+"type": "Klage",
+"ref": [
+19,
+25,
+16,
+16
+]
+}
+]
+},
+{
+"id": "schuld",
+"title": "Schuld & Versagen",
+"sub": "Fehler, Scham, Reue",
+"kw": [
+"schuld",
+"versag",
+"fehler",
+"falsch gemacht",
+"scham",
+"schäm",
+"reue",
+"bereu",
+"sünde",
+"gesündigt",
+"vermasselt",
+"verbockt",
+"gewissen",
+"mist gebaut"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Gebet",
+"ref": [
+19,
+51,
+10,
+12
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+32,
+3,
+5
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+62,
+1,
+9,
+9
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+1,
+1
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+19,
+103,
+10,
+12
+]
+}
+],
+"j": [
+{
+"title": "Jesus kehrt bei Zachäus ein",
+"ref": [
+42,
+19,
+1,
+10
+]
+},
+{
+"title": "Jesus und Petrus nach dem Versagen",
+"ref": [
+43,
+21,
+15,
+17
+]
+}
+],
+"q": "Jesus geht auf Zachäus und auf Petrus zu, bevor sie etwas wiedergutmachen. Was möchtest du ihm hinlegen?",
+"m": [
+62,
+1,
+9,
+9
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+62,
+1,
+9,
+9
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+19,
+10,
+10
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+19,
+103,
+12,
+12
+]
+}
+]
+},
+{
+"id": "streit",
+"title": "Streit & Wut",
+"sub": "Ärger, Konflikt, Zorn",
+"kw": [
+"streit",
+"wut",
+"wütend",
+"ärger",
+"ärgere",
+"sauer",
+"zorn",
+"zornig",
+"konflikt",
+"gestritten",
+"krach",
+"aggressiv",
+"hass",
+"genervt",
+"beleidigt"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Klage",
+"ref": [
+19,
+55,
+12,
+14
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+4,
+4,
+4
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+4,
+26,
+27
+]
+},
+{
+"type": "Rat",
+"ref": [
+59,
+1,
+19,
+20
+]
+},
+{
+"type": "Rat",
+"ref": [
+45,
+12,
+18,
+18
+]
+}
+],
+"j": [
+{
+"title": "Jesus hält die Jünger vom Zurückschlagen ab",
+"ref": [
+42,
+9,
+51,
+56
+]
+},
+{
+"title": "Jesus über Versöhnung",
+"ref": [
+40,
+5,
+23,
+24
+]
+}
+],
+"q": "Jesus hält seine Jünger zurück, als sie im Zorn zurückschlagen wollen. Wie begegnet er dir in deinem Ärger?",
+"m": [
+45,
+12,
+18,
+18
+],
+"w": [
+{
+"type": "Rat",
+"ref": [
+45,
+12,
+18,
+18
+]
+},
+{
+"type": "Jesus",
+"ref": [
+40,
+5,
+23,
+24
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+4,
+4,
+4
+]
+}
+]
+},
+{
+"id": "erschoepft",
+"title": "Erschöpft & überfordert",
+"sub": "Müde, ausgebrannt, zu viel",
+"kw": [
+"erschöpft",
+"müde",
+"überfordert",
+"ausgebrannt",
+"burnout",
+"zu viel",
+"stress",
+"gestresst",
+"kraftlos",
+"keine kraft",
+"kaputt",
+"ausgelaugt",
+"schaffe das nicht",
+"schaff das nicht",
+"überlastet",
+"fertig"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+11,
+19,
+4,
+8
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+61,
+1,
+3
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+23,
+40,
+29,
+31
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+47,
+12,
+9,
+9
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+62,
+1,
+2
+]
+}
+],
+"j": [
+{
+"title": "Jesus lädt die Müden ein",
+"ref": [
+40,
+11,
+28,
+30
+]
+},
+{
+"title": "Jesus schickt seine Jünger in die Ruhe",
+"ref": [
+41,
+6,
+30,
+32
+]
+}
+],
+"q": "Jesus lädt die Müden zu sich ein. Was möchtest du bei ihm ablegen?",
+"m": [
+40,
+11,
+28,
+28
+],
+"w": [
+{
+"type": "Jesus",
+"ref": [
+40,
+11,
+28,
+28
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+47,
+12,
+9,
+9
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+61,
+2,
+2
+]
+}
+]
+},
+{
+"id": "zweifel",
+"title": "Zweifel",
+"sub": "Fragen an Gott, Glaube wackelt",
+"kw": [
+"zweifel",
+"zweifle",
+"wackelt",
+"gibt es gott",
+"warum lässt",
+"warum gott",
+"unglaube",
+"hadere",
+"hadern",
+"wo ist gott",
+"gott schweigt",
+"glauben kann",
+"glaube nicht"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Klage",
+"ref": [
+35,
+1,
+2,
+3
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+19,
+73,
+21,
+26
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+25,
+3,
+21,
+23
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+38,
+39
+]
+}
+],
+"j": [
+{
+"title": "Jesus kommt Thomas entgegen",
+"ref": [
+43,
+20,
+24,
+29
+]
+},
+{
+"title": "Ich glaube, hilf meinem Unglauben",
+"ref": [
+41,
+9,
+21,
+24
+]
+}
+],
+"q": "Jesus weist Thomas nicht ab, sondern kommt ihm entgegen. Welche Frage möchtest du ihm stellen?",
+"m": [
+41,
+9,
+24,
+24
+],
+"w": [
+{
+"type": "Jesus",
+"ref": [
+41,
+9,
+24,
+24
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+25,
+3,
+22,
+23
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+38,
+39
+]
+}
+]
+},
+{
+"id": "dankbar",
+"title": "Dankbar & froh",
+"sub": "Freude, Glück, Dank",
+"kw": [
+"dankbar",
+"dank",
+"danke",
+"froh",
+"freude",
+"freue",
+"glücklich",
+"glück",
+"gesegnet",
+"segen",
+"begeistert",
+"staunen",
+"feiern",
+"loben"
+],
+"cat": "gefuehl",
+"p": [
+{
+"type": "Gebet",
+"ref": [
+19,
+103,
+1,
+5
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+118,
+24,
+24
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+42,
+1,
+46,
+49
+]
+},
+{
+"type": "Rat",
+"ref": [
+50,
+4,
+4,
+4
+]
+},
+{
+"type": "Rat",
+"ref": [
+52,
+5,
+16,
+18
+]
+}
+],
+"j": [
+{
+"title": "Einer kehrt zurück, um zu danken",
+"ref": [
+42,
+17,
+11,
+19
+]
+},
+{
+"title": "Jesus freut sich",
+"ref": [
+42,
+10,
+21,
+21
+]
+}
+],
+"q": "Einer von zehn kehrt zurück, um zu danken, und Jesus freut sich darüber. Wofür möchtest du heute danken?",
+"m": [
+19,
+118,
+24,
+24
+],
+"w": [
+{
+"type": "Gebet",
+"ref": [
+19,
+118,
+24,
+24
+]
+},
+{
+"type": "Rat",
+"ref": [
+50,
+4,
+4,
+4
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+42,
+1,
+47,
+47
+]
+}
+]
+},
+{
+"id": "not",
+"title": "Not & Krise",
+"sub": "Verzweifelt, am Ende, hilflos",
+"kw": [
+" not ",
+"notlage",
+"in not",
+"krise",
+"verzweifelt",
+"verzweiflung",
+"am ende",
+"hilflos",
+"ausweglos",
+"keinen ausweg",
+"katastrophe",
+"zusammengebrochen",
+"bricht alles"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Gebet",
+"ref": [
+19,
+46,
+1,
+3
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+47,
+1,
+8,
+10
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+47,
+1,
+3,
+5
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+26,
+28
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+23,
+43,
+1,
+2
+]
+}
+],
+"j": [
+{
+"title": "Jesus greift den sinkenden Petrus",
+"ref": [
+40,
+14,
+25,
+32
+]
+},
+{
+"title": "Fürchte dich nicht, glaube nur",
+"ref": [
+41,
+5,
+35,
+36
+]
+}
+],
+"q": "Als Petrus sinkt, streckt Jesus sofort die Hand aus. Wo brauchst du gerade diese Hand?",
+"m": [
+40,
+14,
+27,
+27
+],
+"help": true,
+"w": [
+{
+"type": "Jesus",
+"ref": [
+40,
+14,
+27,
+27
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+23,
+43,
+1,
+1
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+28,
+28
+]
+}
+]
+},
+{
+"id": "krank",
+"title": "Krank & leidend",
+"sub": "Schmerzen, Diagnose, Pflege",
+"kw": [
+"krank",
+"schmerz",
+"diagnose",
+"krebs",
+"operation",
+"krankenhaus",
+"arzt",
+"leide",
+"leiden",
+"pflege",
+"chronisch",
+"gesundheit",
+"heilung"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Klage",
+"ref": [
+19,
+6,
+2,
+4
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+19,
+34,
+18,
+18
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+47,
+4,
+16,
+18
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+45,
+8,
+18,
+18
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+60,
+5,
+10,
+10
+]
+},
+{
+"type": "Rat",
+"ref": [
+59,
+5,
+14,
+15
+]
+}
+],
+"j": [
+{
+"title": "Jesus wendet sich der kranken Frau zu",
+"ref": [
+41,
+5,
+25,
+34
+]
+},
+{
+"title": "Er trug unsere Krankheiten",
+"ref": [
+40,
+8,
+16,
+17
+]
+}
+],
+"q": "Die Frau berührt Jesus mitten in der Menge, und er bleibt stehen und wendet sich ihr zu. Was möchtest du ihm sagen?",
+"m": [
+19,
+34,
+18,
+18
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+19,
+34,
+18,
+18
+]
+},
+{
+"type": "Jesus",
+"ref": [
+41,
+5,
+34,
+34
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+47,
+4,
+16,
+16
+]
+}
+]
+},
+{
+"id": "entscheidung",
+"title": "Entscheidung & Orientierung",
+"sub": "Richtung suchen, unsicher sein",
+"kw": [
+"entscheid",
+"weiß nicht weiter",
+"weiss nicht weiter",
+"orientierung",
+"richtung",
+"unsicher",
+"welchen weg",
+"wählen",
+"ratlos",
+"ratlosigkeit",
+"entschluss",
+"entschließ",
+"beruf",
+"job",
+"umzug",
+"was soll ich tun"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Gebet",
+"ref": [
+19,
+25,
+4,
+5
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+19,
+32,
+8,
+8
+]
+},
+{
+"type": "Rat",
+"ref": [
+20,
+3,
+5,
+6
+]
+},
+{
+"type": "Rat",
+"ref": [
+59,
+1,
+5,
+5
+]
+},
+{
+"type": "Rat",
+"ref": [
+45,
+12,
+2,
+2
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+5,
+8,
+10
+]
+}
+],
+"j": [
+{
+"title": "Jesus betet vor einer großen Entscheidung",
+"ref": [
+42,
+6,
+12,
+13
+]
+},
+{
+"title": "Ich bin der Weg",
+"ref": [
+43,
+14,
+5,
+6
+]
+}
+],
+"q": "Jesus nimmt sich vor einer großen Entscheidung eine Nacht für das Gebet. Was möchtest du mit ihm besprechen?",
+"m": [
+19,
+119,
+105,
+105
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+19,
+119,
+105,
+105
+]
+},
+{
+"type": "Rat",
+"ref": [
+59,
+1,
+5,
+5
+]
+},
+{
+"type": "Jesus",
+"ref": [
+43,
+14,
+6,
+6
+]
+}
+]
+},
+{
+"id": "versuchung",
+"title": "Versuchung & Prüfung",
+"sub": "Schwach werden, durchhalten",
+"kw": [
+"versuchung",
+"verführ",
+"schwach werden",
+"werde schwach",
+" sucht ",
+"süchtig",
+"abhängig",
+"rückfall",
+"durchhalten",
+"glaubensprüfung",
+"prüfung",
+"anfechtung",
+"widerstehen"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+45,
+7,
+18,
+19
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+46,
+10,
+13,
+13
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+58,
+4,
+15,
+16
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+59,
+1,
+12,
+12
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+139,
+23,
+24
+]
+}
+],
+"j": [
+{
+"title": "Jesus wird in der Wüste versucht",
+"ref": [
+40,
+4,
+1,
+11
+]
+},
+{
+"title": "Ich habe für dich gebetet",
+"ref": [
+42,
+22,
+31,
+32
+]
+}
+],
+"q": "Jesus kennt Versuchung von innen, und er betet für Petrus, bevor dieser fällt. Was möchtest du ihm anvertrauen?",
+"m": [
+46,
+10,
+13,
+13
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+46,
+10,
+13,
+13
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+22,
+32,
+32
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+139,
+23,
+24
+]
+}
+]
+},
+{
+"id": "vergeben",
+"title": "Vergeben können",
+"sub": "Verletzt, enttäuscht, nachtragend",
+"kw": [
+"vergeb",
+"vergib",
+"verzeih",
+"nachtragend",
+"verletzt",
+"enttäuscht",
+"betrogen",
+"verraten",
+"gekränkt",
+"kränkt",
+"groll",
+"rache",
+"unrecht"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+1,
+50,
+15,
+21
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+4,
+31,
+32
+]
+},
+{
+"type": "Rat",
+"ref": [
+51,
+3,
+12,
+13
+]
+},
+{
+"type": "Rat",
+"ref": [
+45,
+12,
+19,
+21
+]
+}
+],
+"j": [
+{
+"title": "Jesus bittet für die, die ihn kreuzigen",
+"ref": [
+42,
+23,
+33,
+34
+]
+},
+{
+"title": "Wie oft vergeben?",
+"ref": [
+40,
+18,
+21,
+22
+]
+}
+],
+"q": "Jesus bittet am Kreuz für die, die ihm wehtun. Was bewegt dich daran?",
+"m": [
+51,
+3,
+13,
+13
+],
+"w": [
+{
+"type": "Rat",
+"ref": [
+51,
+3,
+13,
+13
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+23,
+34,
+34
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+1,
+50,
+20,
+20
+]
+}
+]
+},
+{
+"id": "beten",
+"title": "Beten",
+"sub": "Mit Gott reden, auch ohne Worte",
+"kw": [
+"beten",
+"gebet",
+"bete ",
+"kann nicht beten",
+"wie bete ich",
+"vaterunser",
+"mit gott reden",
+"mit gott sprechen",
+"gott hört"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+19,
+62,
+8,
+8
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+45,
+8,
+26,
+27
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+6,
+18,
+18
+]
+},
+{
+"type": "Rat",
+"ref": [
+52,
+5,
+17,
+18
+]
+}
+],
+"j": [
+{
+"title": "Herr, lehre uns beten",
+"ref": [
+42,
+11,
+1,
+4
+]
+},
+{
+"title": "Jesus betet früh am Morgen",
+"ref": [
+41,
+1,
+35,
+35
+]
+}
+],
+"q": "Die Jünger sehen Jesus beten und bitten: Lehre uns. Was möchtest du Gott heute sagen, auch wenn dir die Worte fehlen?",
+"m": [
+19,
+62,
+8,
+8
+],
+"w": [
+{
+"type": "Erfahrung",
+"ref": [
+19,
+62,
+8,
+8
+]
+},
+{
+"type": "Rat",
+"ref": [
+52,
+5,
+17,
+18
+]
+},
+{
+"type": "Jesus",
+"ref": [
+41,
+1,
+35,
+35
+]
+}
+]
+},
+{
+"id": "ehe",
+"title": "Ehe & Partnerschaft",
+"sub": "Liebe, Beziehung, Krise zu zweit",
+"kw": [
+" ehe ",
+"ehemann",
+"ehefrau",
+"eheproblem",
+"ehekrise",
+"ehepartner",
+"mein mann",
+"meine frau",
+"meinem mann",
+"meinen mann",
+"meiner frau",
+"partner",
+"hochzeit",
+"heirat",
+"verlobt",
+"beziehung",
+"trennung",
+"scheidung",
+"geschieden",
+"verliebt"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+22,
+8,
+6,
+7
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+21,
+4,
+9,
+12
+]
+},
+{
+"type": "Rat",
+"ref": [
+46,
+13,
+4,
+7
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+5,
+21,
+25
+],
+"ctx": "Der Maßstab ist Christus. Der Abschnitt beginnt mit „einander unterwürfig in der Furcht Christi“ (5,21). Die Frauen werden angesprochen „als dem Herrn“ (5,22), die Männer sollen ihre Frauen lieben, „gleichwie auch der Christus die Versammlung geliebt und sich selbst für sie hingegeben hat“ (5,25). Teil einer sogenannten Haustafel. Solche Hausordnungen gab es in der antiken Umwelt; dort richteten sie sich meist nur an den Hausherrn. Hier werden alle Glieder des Hauses direkt angesprochen, und die Pflichten gehen in beide Richtungen. Zugleich spiegelt der Text die Familienordnung seiner Zeit.",
+"also": [
+[
+51,
+3,
+17,
+17
+],
+[
+48,
+3,
+28,
+28
+]
+]
+}
+],
+"j": [
+{
+"title": "Jesus feiert auf einer Hochzeit",
+"ref": [
+43,
+2,
+1,
+11
+]
+},
+{
+"title": "Jesus über die Ehe",
+"ref": [
+40,
+19,
+3,
+6
+],
+"ctx": "Die Frage „aus jeder Ursache“ (19,3) gehörte zu einem Streit unter jüdischen Lehrern: Die Schule Hillels ließ Scheidung schon aus geringen Gründen zu, die Schule Schammais nur bei schwerem Fehlverhalten. Jesus antwortet mit dem Blick auf die Schöpfung (1Mo 1,27; 2,24)."
+},
+{
+"title": "Jesus begegnet der Frau am Brunnen",
+"ref": [
+43,
+4,
+13,
+18
+],
+"ctx": "Die Frau hat eine schwierige Ehegeschichte hinter sich. Jesus spricht sie darauf an, ohne sie abzuweisen, und bietet ihr „lebendiges Wasser“ an."
+}
+],
+"q": "Jesus feiert auf einer Hochzeit mit und sorgt dafür, dass die Freude nicht ausgeht. Was wünschst du dir für eure Beziehung, und was möchtest du ihm hinlegen?",
+"m": [
+46,
+13,
+7,
+7
+],
+"w": [
+{
+"type": "Rat",
+"ref": [
+46,
+13,
+7,
+7
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+22,
+8,
+7,
+7
+]
+},
+{
+"type": "Jesus",
+"ref": [
+43,
+2,
+5,
+5
+]
+}
+],
+"aq": "Impuls: Wo kannst du dich in deiner Ehe heute Christus als Herrn unterordnen, und was würde das konkret verändern?"
+},
+{
+"id": "familie",
+"title": "Familie",
+"sub": "Eltern, Kinder, Geschwister",
+"kw": [
+"familie",
+"kinder",
+"kind ",
+"eltern",
+"mutter",
+"vater",
+"papa",
+"mama",
+"sohn",
+"tochter",
+"geschwister",
+"bruder",
+"schwester",
+"erziehung",
+"pubertät",
+"schwiegermutter",
+"schwiegereltern"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+8,
+1,
+16,
+17
+]
+},
+{
+"type": "Erfahrung",
+"ref": [
+1,
+33,
+4,
+4
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+19,
+27,
+10,
+10
+]
+},
+{
+"type": "Rat",
+"ref": [
+51,
+3,
+14,
+15
+]
+},
+{
+"type": "Rat",
+"ref": [
+49,
+6,
+1,
+4
+],
+"ctx": "Die Kinder werden angesprochen: „gehorchet euren Eltern im Herrn“ (6,1). Auch die Väter bekommen eine Grenze: Sie sollen ihre Kinder nicht zum Zorn reizen, sondern sie aufziehen „in der Zucht und Ermahnung des Herrn“ (6,4). Teil einer sogenannten Haustafel. Solche Hausordnungen gab es in der antiken Umwelt; dort richteten sie sich meist nur an den Hausherrn. Hier werden alle Glieder des Hauses direkt angesprochen, und die Pflichten gehen in beide Richtungen. Zugleich spiegelt der Text die Familienordnung seiner Zeit.",
+"also": [
+[
+51,
+3,
+17,
+17
+]
+]
+}
+],
+"j": [
+{
+"title": "Der Vater läuft dem Sohn entgegen",
+"ref": [
+42,
+15,
+17,
+24
+]
+},
+{
+"title": "Jesus und seine besorgten Eltern",
+"ref": [
+42,
+2,
+46,
+51
+]
+}
+],
+"q": "Der Vater läuft dem Sohn entgegen, bevor dieser seine Rede halten kann. Wen in deiner Familie möchtest du Jesus heute ans Herz legen?",
+"m": [
+51,
+3,
+14,
+14
+],
+"w": [
+{
+"type": "Rat",
+"ref": [
+51,
+3,
+14,
+14
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+19,
+27,
+10,
+10
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+15,
+20,
+20
+]
+}
+],
+"aq": "Impuls: Wo kannst du dich in deiner Familie heute Christus als Herrn unterordnen?"
+},
+{
+"id": "jung",
+"title": "Jung sein",
+"sub": "Schule, Ausbildung, erwachsen werden",
+"kw": [
+" jung",
+"jugend",
+"schule",
+"schüler",
+"ausbildung",
+"studium",
+"studiere",
+" uni ",
+"erwachsen werden",
+"teenager",
+"abitur",
+"abschluss",
+"lehrer"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+24,
+1,
+6,
+8
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+54,
+4,
+12,
+12
+],
+"ctx": "Timotheus war als junger Mann Mitarbeiter des Paulus und hatte Verantwortung in der Gemeinde; Paulus ermutigt ihn, sich wegen seines Alters nicht kleinmachen zu lassen."
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+71,
+5,
+6
+]
+},
+{
+"type": "Rat",
+"ref": [
+21,
+12,
+1,
+1
+]
+},
+{
+"type": "Rat",
+"ref": [
+55,
+2,
+22,
+22
+],
+"ctx": "Paulus schreibt seinem jüngeren Mitarbeiter Timotheus. Der Vers nennt neben dem, was er meiden soll, vor allem, wonach er streben soll: Gerechtigkeit, Glaube, Liebe und Frieden, gemeinsam mit anderen."
+}
+],
+"j": [
+{
+"title": "Der Zwölfjährige im Tempel",
+"ref": [
+42,
+2,
+46,
+52
+]
+}
+],
+"q": "Schon als Zwölfjähriger fragt Jesus, hört zu und sucht seinen Platz bei Gott. Welche Frage über deinen Weg möchtest du ihm stellen?",
+"m": [
+54,
+4,
+12,
+12
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+54,
+4,
+12,
+12
+]
+},
+{
+"type": "Rat",
+"ref": [
+21,
+12,
+1,
+1
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+2,
+52,
+52
+]
+}
+]
+},
+{
+"id": "alt",
+"title": "Älter werden",
+"sub": "Ruhestand, nachlassende Kräfte",
+"kw": [
+" alter ",
+"im alter",
+"alt werden",
+"älter",
+"alt bin",
+"rente",
+"rentner",
+"ruhestand",
+"enkel",
+"lebensabend",
+"vergesslich",
+"pflegeheim",
+"kräfte lassen nach",
+"gebrechlich"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Klage",
+"ref": [
+19,
+71,
+9,
+9
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+71,
+17,
+18
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+23,
+46,
+4,
+4
+]
+},
+{
+"type": "Rat",
+"ref": [
+54,
+5,
+1,
+2
+],
+"ctx": "Paulus rät Timotheus, wie er in der Gemeinde mit Älteren und Jüngeren umgehen soll: wie in einer Familie, mit Älteren wie mit Vater und Mutter."
+},
+{
+"type": "Rat",
+"ref": [
+56,
+2,
+2,
+3
+],
+"ctx": "Titus soll die jungen Gemeinden auf Kreta ordnen (Tit 1,5). Ältere Männer und Frauen werden als Vorbild für die Jüngeren angesprochen (2,3–4)."
+}
+],
+"j": [
+{
+"title": "Simeon hält das Kind Jesus in den Armen",
+"ref": [
+42,
+2,
+25,
+32
+]
+},
+{
+"title": "Die hochbetagte Anna erkennt Jesus",
+"ref": [
+42,
+2,
+36,
+38
+]
+}
+],
+"q": "Simeon und Anna haben ein Leben lang gewartet, und im Alter begegnen sie Jesus. Was möchtest du ihm aus deinem Leben erzählen?",
+"m": [
+23,
+46,
+4,
+4
+],
+"w": [
+{
+"type": "Zuspruch",
+"ref": [
+23,
+46,
+4,
+4
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+71,
+18,
+18
+]
+},
+{
+"type": "Jesus",
+"ref": [
+42,
+2,
+29,
+30
+]
+}
+]
+},
+{
+"id": "fremd",
+"title": "Fremd in der Welt",
+"sub": "Als Christ anders sein",
+"kw": [
+"fremd",
+"anders",
+"außenseiter",
+"aussenseiter",
+"gehöre nicht dazu",
+"nicht dazu",
+"belächelt",
+"ausgelacht",
+"verspottet",
+"als christ",
+"gruppenzwang",
+"mitmachen",
+"druck",
+"verfolgt"
+],
+"cat": "lage",
+"p": [
+{
+"type": "Erfahrung",
+"ref": [
+58,
+11,
+13,
+16
+]
+},
+{
+"type": "Zuspruch",
+"ref": [
+60,
+2,
+9,
+11
+]
+},
+{
+"type": "Hoffnung",
+"ref": [
+50,
+3,
+20,
+20
+]
+},
+{
+"type": "Rat",
+"ref": [
+45,
+12,
+2,
+2
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+119,
+19,
+19
+]
+}
+],
+"j": [
+{
+"title": "Jesus betet für die Seinen in der Welt",
+"ref": [
+43,
+17,
+14,
+18
+]
+},
+{
+"title": "Salz der Erde, Licht der Welt",
+"ref": [
+40,
+5,
+13,
+16
+]
+}
+],
+"q": "Jesus betet für die, die nicht von der Welt sind und doch in sie gesandt werden. Wo erlebst du das gerade?",
+"m": [
+50,
+3,
+20,
+20
+],
+"w": [
+{
+"type": "Hoffnung",
+"ref": [
+50,
+3,
+20,
+20
+]
+},
+{
+"type": "Gebet",
+"ref": [
+19,
+119,
+19,
+19
+]
+},
+{
+"type": "Jesus",
+"ref": [
+43,
+17,
+15,
+15
+]
+}
+]
+}
+]
